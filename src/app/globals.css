@@ -2,64 +2,77 @@
 
 /* ─────────────────────────────────────────────
    SHARPFRAME DESIGN SYSTEM
-   Warm off-white, near-black ink, one sharp lime.
-   Minimal — but not navy, and not anyone else's.
+   Tokens are defined by docs/DESIGN.md. Use only
+   these. No gradients; no shadow heavier than
+   0 1px 2px rgba(0,0,0,.04); one accent colour,
+   used sparingly (links, focus, one highlight per
+   section).
 
-   Lime is rationed: buttons, one highlighted word
-   per headline, stat numbers on dark sections,
-   icon dots. Never a large lime area on a light
-   page. On light backgrounds a headline word is
-   highlighted with a lime MARKER STROKE behind
-   ink text, never with lime text.
+   Light only — DESIGN.md defines no dark palette.
 ───────────────────────────────────────────── */
 
 :root {
   color-scheme: light;
 
-  --bg: #f6f5f1; /* warm off-white page */
-  --surface: #ffffff; /* cards, header bar */
-  --ink: #0b0b0c; /* headlines, body, dark sections, footer */
-  --muted: #6b6a66; /* secondary text, labels */
-  --line: #e4e2dc; /* 1px borders, grid lines, dividers */
-  --accent: #c6f432; /* Sharp Lime */
-  --accent-ink: #3d5a00; /* accent text on light backgrounds */
-  --dark-2: #17171a; /* dark section gradient end */
+  /* ── Colour, docs/DESIGN.md § Colour tokens ── */
+  --ink: #1f2124; /* main text; dark sections' background */
+  --ink-deep: #1c1e21; /* footer, final CTA band */
+  --paper: #f7f4ee; /* page background (warm off-white) */
+  --card: #ffffff; /* cards on paper */
+  --soft: #5b5f66; /* secondary text */
+  --line: #ddd7cc; /* rules, card borders, grid lines */
+  --accent: #2e6b66; /* links, focus, primary button */
+  --accent-soft: #e3eeec; /* accent tint backgrounds (sparingly) */
+  --on-dark: #f7f4ee; /* text on dark sections */
+  --on-dark-soft: #a9acb1; /* secondary text on dark sections */
 
-  /* Derived */
-  --on-accent: #0b0b0c; /* lime is constant, so text on it is too */
-  --marker-fg: #0b0b0c; /* ink text on the lime highlighter stroke */
-  --dot: rgba(11, 11, 12, 0.06);
-  --hatch: rgba(11, 11, 12, 0.045);
-}
+  /* ── Type scale, docs/DESIGN.md § Typography ──
+     Fluid between the 375px and 1280px checkpoints. */
+  --size-display: clamp(2.5rem, 30.06px + 2.652vw, 4rem); /* 40 → 64 */
+  --size-h2: clamp(1.75rem, 23.03px + 1.326vw, 2.5rem); /* 28 → 40 */
+  --size-h3: clamp(1.25rem, 19.17px + 0.221vw, 1.375rem); /* 20 → 22 */
+  --size-body-lg: clamp(1.125rem, 17.17px + 0.221vw, 1.25rem); /* 18 → 20 */
+  --size-body: clamp(1rem, 15.59px + 0.11vw, 1.0625rem); /* 16 → 17 */
 
-/* Dark mode follows the system setting; light is the default. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
+  /* ── Layout, docs/DESIGN.md § Layout ── */
+  --container-max: 1200px;
+  --radius-card: 12px;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --grid-cell: 48px;
+  --grid-line: color-mix(in srgb, var(--line) 30%, transparent);
 
-    --bg: #0b0b0c;
-    --surface: #141416;
-    --ink: #f6f5f1;
-    --muted: #9a9892;
-    --line: #262629;
-    --accent: #c6f432;
-    --accent-ink: #c6f432; /* lime reads fine on a dark page */
-    --dark-2: #17171a;
-
-    --on-accent: #0b0b0c;
-    --marker-fg: #0b0b0c;
-    --dot: rgba(246, 245, 241, 0.07);
-    --hatch: rgba(246, 245, 241, 0.05);
-  }
+  /* ── Deprecated aliases ──────────────────────
+     The pre-redesign pages still use these names.
+     Each one is deleted with the page that uses it
+     during M1; nothing new should reference them. */
+  --bg: var(--paper);
+  --surface: var(--card);
+  --muted: var(--soft);
+  --dark-2: var(--ink-deep);
+  --accent-ink: var(--accent);
+  --on-accent: #ffffff;
+  --marker-fg: #ffffff;
+  --dot: rgba(31, 33, 36, 0.06);
+  --hatch: rgba(31, 33, 36, 0.045);
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-ink: var(--ink);
-  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-soft: var(--soft);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+
+  /* Deprecated aliases, see :root. */
+  --color-muted: var(--muted);
   --color-accent-ink: var(--accent-ink);
   --color-dark-2: var(--dark-2);
   --color-on-accent: var(--on-accent);
@@ -70,8 +83,37 @@
   --color-border: var(--line);
   --color-ring: var(--accent-ink);
 
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Type scale. Mono label is 12px/500/uppercase with 0.08em tracking. */
+  --text-display: var(--size-display);
+  --text-display--line-height: 1.05;
+  --text-display--letter-spacing: -0.02em;
+  --text-display--font-weight: 600;
+
+  --text-h2: var(--size-h2);
+  --text-h2--line-height: 1.15;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2--font-weight: 600;
+
+  --text-h3: var(--size-h3);
+  --text-h3--line-height: 1.3;
+  --text-h3--font-weight: 600;
+
+  --text-body-lg: var(--size-body-lg);
+  --text-body-lg--line-height: 1.55;
+
+  --text-body: var(--size-body);
+  --text-body--line-height: 1.6;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+
+  --text-mono-label: 0.75rem;
+  --text-mono-label--line-height: 1.4;
+  --text-mono-label--letter-spacing: 0.08em;
+  --text-mono-label--font-weight: 500;
 
   --animate-float: sf-float 6s ease-in-out infinite;
   --animate-marquee: sf-marquee 46s linear infinite;
@@ -127,7 +169,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -140,7 +182,7 @@ body {
   }
 
   :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 2px solid var(--accent-ink);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -151,22 +193,38 @@ body {
 }
 
 @layer components {
-  /* ── Dark section ─────────────────────────────────────
-     Ink → #17171A gradient. Stays dark in both schemes, so
-     it re-points the tokens for everything nested inside. */
+  /* ── Dark band ────────────────────────────────────────
+     DESIGN.md: --ink background, --on-dark text. Used for
+     the philosophy line and the final CTA only. Flat — no
+     gradient. Re-points the tokens for everything nested. */
   .section-dark {
-    --bg: var(--ink-fixed, #0b0b0c);
-    --surface: #17171a;
-    --ink: #f6f5f1;
-    --muted: #9a9892;
-    --line: #2a2a2e;
-    --accent-ink: var(--accent);
-    --marker-fg: #f6f5f1;
-    --dot: rgba(246, 245, 241, 0.07);
-    --hatch: rgba(246, 245, 241, 0.05);
+    --paper: var(--ink);
+    --card: var(--ink-deep);
+    --soft: var(--on-dark-soft);
+    --line: #2f3236;
 
-    background: linear-gradient(160deg, #0b0b0c 0%, #17171a 100%);
-    color: var(--ink);
+    /* Deprecated aliases, kept in step. */
+    --bg: var(--ink);
+    --surface: var(--ink-deep);
+    --muted: var(--on-dark-soft);
+    --accent-ink: var(--accent);
+    --marker-fg: var(--on-dark);
+    --dot: rgba(247, 244, 238, 0.07);
+    --hatch: rgba(247, 244, 238, 0.05);
+
+    background: var(--ink);
+    color: var(--on-dark);
+  }
+
+  /* ── Architectural grid ───────────────────────────────
+     DESIGN.md signature motif: 1px --line at 30% opacity,
+     48px cells. Behind the hero and the SCALE diagram
+     only — drafting paper, not decoration. */
+  .grid-paper {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: var(--grid-cell) var(--grid-cell);
   }
 
   /* ── 3. Hatched side rails ────────────────────────────
@@ -235,6 +293,11 @@ body {
 
   .balance {
     text-wrap: balance;
+  }
+
+  /* DESIGN.md: max line length 65 characters for body text. */
+  .measure {
+    max-width: 65ch;
   }
 }
 

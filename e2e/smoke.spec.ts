@@ -24,3 +24,9 @@ test("home page has no horizontal scroll", async ({ page }) => {
   );
   expect(overflows).toBe(false);
 });
+
+test("styleguide is not reachable in production", async ({ page }) => {
+  // T0.2 acceptance: /styleguide is development only.
+  const response = await page.goto("/styleguide");
+  expect(response?.status()).toBe(404);
+});
