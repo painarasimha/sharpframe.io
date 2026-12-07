@@ -87,7 +87,10 @@ export function SiteFooter() {
             <ul className="flex list-none gap-5">
               {footer.legal.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} className="transition-colors hover:text-ink">
+                  <Link
+                    href={link.href}
+                    className="transition-colors hover:text-ink"
+                  >
                     {link.label}
                   </Link>
                 </li>

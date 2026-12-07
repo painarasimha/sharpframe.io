@@ -35,7 +35,10 @@ export default function ThankYouPage() {
                     key={item}
                     className="flex items-start gap-3 text-[16px] leading-[1.7] text-muted"
                   >
-                    <span aria-hidden className="mt-[11px] size-1.5 shrink-0 bg-accent" />
+                    <span
+                      aria-hidden
+                      className="mt-[11px] size-1.5 shrink-0 bg-accent"
+                    />
                     {item}
                   </li>
                 ))}

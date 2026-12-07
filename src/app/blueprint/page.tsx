@@ -47,7 +47,9 @@ export default function BlueprintPage() {
           <ul className="mt-12 flex list-none flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-7">
             {blueprint.hero.stats.map((stat, i) => (
               <li key={stat} className="flex items-center gap-8">
-                <span className="text-[15px] font-semibold text-ink">{stat}</span>
+                <span className="text-[15px] font-semibold text-ink">
+                  {stat}
+                </span>
                 {i < blueprint.hero.stats.length - 1 ? (
                   <span aria-hidden className="h-4 w-px bg-line" />
                 ) : null}
@@ -110,7 +112,10 @@ export default function BlueprintPage() {
       <Section rails>
         <Heading title={blueprint.deliverables.heading} />
         <BorderedCardGrid
-          cards={blueprint.deliverables.items.map((item) => ({ ...item, link: null }))}
+          cards={blueprint.deliverables.items.map((item) => ({
+            ...item,
+            link: null,
+          }))}
           columns={4}
         />
       </Section>

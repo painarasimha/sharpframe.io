@@ -45,7 +45,7 @@ export function Section({
         tone === "dark" && "section-dark",
         rails && "rails",
         divided && "border-t border-line",
-        className
+        className,
       )}
       {...props}
     >
@@ -77,7 +77,7 @@ export function Eyebrow({
     <p
       className={cn(
         "mb-5 font-mono text-[13px] uppercase tracking-[0.12em] text-muted",
-        className
+        className,
       )}
       {...props}
     />
@@ -114,7 +114,7 @@ export function Heading({
           "balance font-semibold tracking-[-0.02em] text-ink",
           Tag === "h1"
             ? "text-[clamp(40px,6vw,68px)] leading-[1.02]"
-            : "text-[clamp(28px,4vw,46px)] leading-[1.08]"
+            : "text-[clamp(28px,4vw,46px)] leading-[1.08]",
         )}
       >
         {title}
@@ -123,7 +123,7 @@ export function Heading({
         <p
           className={cn(
             "mt-6 max-w-[620px] text-[17px] leading-[1.7] text-muted",
-            centered && "mx-auto"
+            centered && "mx-auto",
           )}
         >
           {intro}
