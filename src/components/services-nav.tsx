@@ -31,7 +31,7 @@ export function ServicesNav({ items }: { items: readonly NavItem[] }) {
           .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
         if (visible[0]) setActiveId(visible[0].target.id);
       },
-      { rootMargin: "-20% 0px -65% 0px" }
+      { rootMargin: "-20% 0px -65% 0px" },
     );
 
     sections.forEach((section) => observer.observe(section));
@@ -50,10 +50,12 @@ export function ServicesNav({ items }: { items: readonly NavItem[] }) {
                 "block border-l-2 py-2 pl-4 text-[14px] transition-colors",
                 activeId === item.id
                   ? "border-accent font-medium text-ink"
-                  : "border-line text-muted hover:text-ink"
+                  : "border-line text-muted hover:text-ink",
               )}
             >
-              <span className="font-mono text-[11px] text-muted">{item.num}</span>{" "}
+              <span className="font-mono text-[11px] text-muted">
+                {item.num}
+              </span>{" "}
               {item.name}
             </a>
           </li>

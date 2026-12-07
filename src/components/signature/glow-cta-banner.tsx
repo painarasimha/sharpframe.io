@@ -25,7 +25,9 @@ export function GlowCtaBanner({
               {heading}
             </h2>
             {body ? (
-              <p className="mt-5 text-[17px] leading-[1.7] text-muted">{body}</p>
+              <p className="mt-5 text-[17px] leading-[1.7] text-muted">
+                {body}
+              </p>
             ) : null}
             <div className="mt-9">
               <CtaButton location={location} />

@@ -311,10 +311,26 @@ export const home = {
      * at a time for a real client result once it is confirmed in writing.
      */
     stats: [
-      { icon: "CalendarDays", stat: "3 Weeks", label: "Audit to costed roadmap" },
-      { icon: "ShieldCheck", stat: "5x Value", label: "Or skip the second payment" },
-      { icon: "Layers", stat: "7 Deliverables", label: "Yours to keep, whatever you decide" },
-      { icon: "RefreshCw", stat: "100% Credit", label: "Blueprint fee counts toward your build" },
+      {
+        icon: "CalendarDays",
+        stat: "3 Weeks",
+        label: "Audit to costed roadmap",
+      },
+      {
+        icon: "ShieldCheck",
+        stat: "5x Value",
+        label: "Or skip the second payment",
+      },
+      {
+        icon: "Layers",
+        stat: "7 Deliverables",
+        label: "Yours to keep, whatever you decide",
+      },
+      {
+        icon: "RefreshCw",
+        stat: "100% Credit",
+        label: "Blueprint fee counts toward your build",
+      },
     ],
   },
 
@@ -353,7 +369,8 @@ export const home = {
         link: null,
       },
     ],
-    footLine: "Every system we launch includes hands-on training for your team.",
+    footLine:
+      "Every system we launch includes hands-on training for your team.",
     footLink: { label: "All services", href: "/services" },
   },
 
@@ -408,12 +425,18 @@ export const home = {
           them: "“AI will transform you”",
           us: "A number on every leak, from your own data",
         },
-        { them: "Builds on messy data", us: "Fixes the foundation, then adds AI" },
+        {
+          them: "Builds on messy data",
+          us: "Fixes the foundation, then adds AI",
+        },
         {
           them: "Consultant hands off to a dev shop",
           us: "One team from audit to deployment",
         },
-        { them: "You carry all the risk", us: "5x Value Guarantee on the Blueprint" },
+        {
+          them: "You carry all the risk",
+          us: "5x Value Guarantee on the Blueprint",
+        },
       ],
     },
   },
@@ -610,7 +633,8 @@ export const services = {
       id: "custom-systems",
       num: "02",
       name: "Custom Systems",
-      tagline: "Replace paper, WhatsApp, and spreadsheets with one source of truth.",
+      tagline:
+        "Replace paper, WhatsApp, and spreadsheets with one source of truth.",
       what: "Web and mobile applications designed around how your team actually works, connected to the tools you already use.",
       listTitle: "Examples",
       list: [
@@ -731,9 +755,17 @@ export const industriesPage = {
 export const blueprint = {
   hero: {
     eyebrow: "The Sharpframe Blueprint",
-    headline: { before: "Know exactly where your business leaks money, ", marked: "in 3 weeks" },
+    headline: {
+      before: "Know exactly where your business leaks money, ",
+      marked: "in 3 weeks",
+    },
     sub: "We map how your operations really run, put a number on every leak, and hand you a costed roadmap to fix it with systems and AI.",
-    stats: ["3 Weeks", "7 Deliverables", "5x Value Guarantee", "100% Fee Credit"],
+    stats: [
+      "3 Weeks",
+      "7 Deliverables",
+      "5x Value Guarantee",
+      "100% Fee Credit",
+    ],
   },
 
   forYou: {
@@ -936,10 +968,22 @@ export const rentalCase = {
   built: {
     heading: "What we built",
     features: [
-      { title: "Rental tracking", body: "Every booking, handover, and return in one place." },
-      { title: "Damage records", body: "Condition logged at handover and return, with photo evidence." },
-      { title: "Outstanding balances", body: "A clear view of who owes what, and since when." },
-      { title: "Vehicle information", body: "Fleet details, status, and history." },
+      {
+        title: "Rental tracking",
+        body: "Every booking, handover, and return in one place.",
+      },
+      {
+        title: "Damage records",
+        body: "Condition logged at handover and return, with photo evidence.",
+      },
+      {
+        title: "Outstanding balances",
+        body: "A clear view of who owes what, and since when.",
+      },
+      {
+        title: "Vehicle information",
+        body: "Fleet details, status, and history.",
+      },
       { title: "Mobile access", body: "Staff update records on the go." },
     ],
     screenshotNote:
@@ -1057,7 +1101,10 @@ export const thankYou = {
     "Where you want the business to be in a year",
   ],
   links: [
-    { label: "Read the rental case study", href: "/case-studies/rental-operations" },
+    {
+      label: "Read the rental case study",
+      href: "/case-studies/rental-operations",
+    },
     { label: "See how the Blueprint works", href: "/blueprint" },
   ],
 };
@@ -1162,7 +1209,8 @@ export const seo = {
   },
   about: {
     title: "About Sharpframe – Systems First, Then AI",
-    description: "Why we start with operations before AI, and who's behind Sharpframe.",
+    description:
+      "Why we start with operations before AI, and who's behind Sharpframe.",
   },
   book: {
     title: "Book a 20-Minute Ops Call",

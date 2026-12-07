@@ -59,7 +59,7 @@ export function Tabs({ tabs }: { tabs: readonly TabItem[] }) {
               "rounded-[2px] border px-4 py-2.5 text-[14px] font-medium transition-colors",
               i === active
                 ? "border-ink bg-ink text-bg"
-                : "border-line bg-surface text-muted hover:border-ink/35 hover:text-ink"
+                : "border-line bg-surface text-muted hover:border-ink/35 hover:text-ink",
             )}
           >
             {tab.label}
@@ -82,7 +82,10 @@ export function Tabs({ tabs }: { tabs: readonly TabItem[] }) {
                 key={item}
                 className="flex items-start gap-3 bg-surface p-6 text-[15px] leading-[1.6] text-ink"
               >
-                <span aria-hidden className="mt-[9px] size-1.5 shrink-0 bg-accent" />
+                <span
+                  aria-hidden
+                  className="mt-[9px] size-1.5 shrink-0 bg-accent"
+                />
                 {item}
               </li>
             ))}

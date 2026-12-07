@@ -72,7 +72,10 @@ export default function ServicesPage() {
                         key={item}
                         className="flex items-start gap-3 text-[15px] leading-[1.6] text-ink"
                       >
-                        <span aria-hidden className="mt-[9px] size-1.5 shrink-0 bg-accent" />
+                        <span
+                          aria-hidden
+                          className="mt-[9px] size-1.5 shrink-0 bg-accent"
+                        />
                         {item}
                       </li>
                     ))}
@@ -139,7 +142,10 @@ export default function ServicesPage() {
             <table className="w-full min-w-[640px] border-collapse border border-line text-left">
               <thead>
                 <tr>
-                  <th scope="col" className="w-[140px] border-b border-line bg-surface px-5 py-4" />
+                  <th
+                    scope="col"
+                    className="w-[140px] border-b border-line bg-surface px-5 py-4"
+                  />
                   {services.models.columns.map((column) => (
                     <th
                       key={column}

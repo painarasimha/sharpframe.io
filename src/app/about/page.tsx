@@ -43,7 +43,10 @@ export default function AboutPage() {
             <Heading className="mb-0" title={about.story.heading} />
             <div className="max-w-[660px] space-y-6">
               {about.story.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-[17px] leading-[1.8] text-muted">
+                <p
+                  key={paragraph}
+                  className="text-[17px] leading-[1.8] text-muted"
+                >
                   {paragraph}
                 </p>
               ))}
@@ -96,7 +99,10 @@ export default function AboutPage() {
         <Frame>
           <Heading title={about.principles.heading} />
           <BorderedCardGrid
-            cards={about.principles.items.map((item) => ({ ...item, link: null }))}
+            cards={about.principles.items.map((item) => ({
+              ...item,
+              link: null,
+            }))}
             columns={4}
           />
         </Frame>
