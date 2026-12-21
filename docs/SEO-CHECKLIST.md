@@ -34,6 +34,10 @@ started say so, rather than being left out.
   `/og.png` — a path with a file extension, which the redirect skips — for the
   same reason.
 - **`lang="en-IN"`** on `<html>`.
+- **Preview deploys build.** With `NEXT_PUBLIC_SITE_URL` unset, a Vercel
+  preview falls back to the project's production URL (previews are `noindex`,
+  so their canonicals should point at production anyway). A production build
+  still fails loudly.
 - **Server-rendered HTML.** Verified with `curl`, not a browser: the home
   page's `h1` and body copy are in the HTML with JavaScript off. An e2e test
   (`e2e/seo.spec.ts`) loads the site with `javaScriptEnabled: false` and fails
@@ -80,10 +84,20 @@ build, and reported 0 with no metric behind it. It is reported here as unknown
 rather than as a score. First Contentful Paint 0.9 s, Speed Index 0.9 s and
 Cumulative Layout Shift 0 did compute on mobile.
 
-Two audits fail on both, and both are pre-redesign problems that T1.2 clears:
+Two audits fail on both:
 
-- `color-contrast` — old components against the new DESIGN.md tokens.
-- `errors-in-console` — a browser error on the legacy home page.
+- `errors-in-console` — a single network 404, not a page error. Under
+  `npm run start` the Vercel Analytics script requests
+  `/_vercel/insights/script.js`, which exists only when Vercel serves the site.
+  It will not appear on a deploy.
+- `color-contrast` — **a real finding in the T0.2 tokens, not a legacy
+  problem.** The accent `#2e6b66` on the dark band (`.section-dark`,
+  `--ink #1f2124`) measures 2.62:1, well under the 4.5:1 that WCAG 2.1 AA
+  requires for body text and that CLAUDE.md commits to. `docs/DESIGN.md` says
+  the dark band re-points its tokens; it does not give a lighter accent for
+  use on dark. Two links currently hit this. It needs either an
+  on-dark accent token or a decision that the accent is never used for text on
+  `--ink`. This is a question for the founder, listed below.
 
 ---
 
@@ -167,7 +181,10 @@ These block the sections that have not started.
 7. **Old URL list** from Search Console — needed for the 301 map (T1.9).
 8. **Analytics provider** (PLAN.md decision #3) — needed before AI-referral
    tracking can be built.
-9. **Whether sections 2–4 may touch Stage 2–4 pages.** Service pages, About,
+9. **An accent colour that passes AA on the dark band,** or a rule that the
+   accent is never used for text on `--ink`. See the `color-contrast` note
+   above.
+10. **Whether sections 2–4 may touch Stage 2–4 pages.** Service pages, About,
    case studies and the FAQ are M2–M4. CLAUDE.md rule 9 says pages from later
    stages stay unbuilt until their milestone, so most of sections 2 and 3
    cannot be done inside M0/M1 without overriding that rule.

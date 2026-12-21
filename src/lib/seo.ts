@@ -24,6 +24,19 @@ export const siteUrl: string = (() => {
     return fromEnv.replace(/\/+$/, "");
   }
 
+  /**
+   * Vercel preview deploys have no domain of their own worth canonicalising
+   * to, and Vercel marks every preview `noindex`, so pointing them at the
+   * production host is both harmless and correct. Without this a preview
+   * build would fail on the throw below and the PR would have no preview link.
+   */
+  if (process.env.VERCEL_ENV === "preview") {
+    const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    if (productionUrl) {
+      return `https://${productionUrl}`;
+    }
+  }
+
   if (process.env.NODE_ENV === "production") {
     throw new Error(
       "NEXT_PUBLIC_SITE_URL is not set. Set it to the preferred origin " +
