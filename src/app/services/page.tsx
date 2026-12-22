@@ -2,19 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Button, Card, MonoLabel, Rule, Section } from "@/components/ds";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import { services } from "@content/pages/services/overview";
 import { flags, isBuilt } from "@content/site";
 
 export const metadata: Metadata = {
   title: { absolute: services.meta.title },
   description: services.meta.description,
-  alternates: { canonical: absoluteUrl("/services") },
-  openGraph: {
+  ...pageMetadata({
     title: services.meta.title,
     description: services.meta.description,
-    url: absoluteUrl("/services"),
-  },
+    path: "/services",
+    card: "services",
+  }),
 };
 
 export default function ServicesPage() {
@@ -24,6 +26,13 @@ export default function ServicesPage() {
   // service is named here.
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{services.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[16ch] text-balance">

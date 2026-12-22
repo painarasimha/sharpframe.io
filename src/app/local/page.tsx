@@ -8,7 +8,9 @@ import {
   Rule,
   Section,
 } from "@/components/ds";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema, faqSchema } from "@/lib/structured-data";
 import { local } from "@content/pages/local";
 import { contacts, flags } from "@content/site";
 
@@ -24,12 +26,12 @@ import { contacts, flags } from "@content/site";
 export const metadata: Metadata = {
   title: { absolute: local.meta.title },
   description: local.meta.description,
-  alternates: { canonical: absoluteUrl("/local") },
-  openGraph: {
+  ...pageMetadata({
     title: local.meta.title,
     description: local.meta.description,
-    url: absoluteUrl("/local"),
-  },
+    path: "/local",
+    card: "local",
+  }),
 };
 
 export default function LocalPage() {
@@ -41,6 +43,14 @@ export default function LocalPage() {
 
   return (
     <>
+      <JsonLd data={faqSchema([...local.faqs.items])} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Sharpframe Launch", path: "/local" },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{local.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[18ch] text-balance">

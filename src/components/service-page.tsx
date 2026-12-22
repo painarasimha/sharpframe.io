@@ -1,6 +1,12 @@
 import Link from "next/link";
 
 import { Button, Card, MonoLabel, Rule, Section } from "@/components/ds";
+import { JsonLd } from "@/components/json-ld";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  serviceSchema,
+} from "@/lib/structured-data";
 import { flags, isBuilt } from "@content/site";
 import type { ServicePage } from "@content/types";
 
@@ -24,6 +30,24 @@ export function ServicePageBody({ page }: { page: ServicePage }) {
 
   return (
     <>
+      <JsonLd
+        data={serviceSchema({
+          // The h1 names the outcome; the schema wants the service.
+          name: page.name,
+          description: page.plainAnswer,
+          path: `/services/${page.slug}`,
+        })}
+      />
+      {/* The FAQ answers are already on the page; this marks them up. */}
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services" },
+          { name: page.name, path: `/services/${page.slug}` },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{page.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[20ch] text-balance">

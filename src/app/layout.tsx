@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
+import { AiReferral } from "@/components/ai-referral";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
+import { JsonLd } from "@/components/json-ld";
+import { founderSchema, organizationSchema } from "@/lib/structured-data";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -93,6 +96,9 @@ export default function RootLayout({
         >
           Skip to content
         </a>
+        <JsonLd data={organizationSchema()} />
+        <JsonLd data={founderSchema()} />
+        <AiReferral />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />

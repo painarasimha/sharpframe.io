@@ -3,6 +3,7 @@ import type { ServicePage } from "../../types";
 /** `/services/audit` — docs/COPY.md § Systems Audit & Blueprint. */
 export const audit: ServicePage = {
   slug: "audit",
+  name: "Systems Audit & Blueprint",
   meta: {
     title: "Systems Audit & Blueprint | Sharpframe",
     description:
