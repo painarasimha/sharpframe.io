@@ -1334,6 +1334,8 @@ export const builtRoutes = new Set<string>([
   // Pre-redesign pages that still answer on their own routes. They go in
   // T1.9, together with the 301s.
   "/about",
+  "/faq",
+  "/local",
 ]);
 
 // Fractional has copy and a slug but no route until the founder is ready

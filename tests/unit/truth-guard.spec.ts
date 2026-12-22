@@ -48,6 +48,17 @@ test.describe("rule: no prices outside /local", () => {
   test("allows prices under /local", () => {
     expect(findPrices("src/app/local/page.tsx", "₹40,000")).toEqual([]);
     expect(findPrices("content/local.ts", "₹90,000")).toEqual([]);
+    expect(findPrices("content/pages/local.ts", "₹1.75 lakh")).toEqual([]);
+  });
+
+  test("does not extend the exemption to a lookalike path", () => {
+    // A component named for the local page must not inherit the exception.
+    expect(
+      findPrices("src/components/local-business-banner.tsx", "₹40,000"),
+    ).toHaveLength(1);
+    expect(findPrices("content/pages/local-extra.ts", "₹40,000")).toHaveLength(
+      1,
+    );
   });
 
   test("ignores a price written inside a comment", () => {
