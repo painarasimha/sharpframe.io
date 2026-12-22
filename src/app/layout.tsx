@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
+
+import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
-import { SiteHeader } from "@/components/site-header";
-import { SiteFooter } from "@/components/site-footer";
 import { absoluteUrl, siteUrl } from "@/lib/seo";
 import { seo, site } from "@content/site";
 import "./globals.css";

@@ -47,3 +47,12 @@ export interface Screenshot {
   /** Client and customer data must be blurred in every screenshot. */
   blurred: boolean;
 }
+
+/** One service in the `/services` list. */
+export interface ServiceListItem {
+  name: string;
+  body: string;
+  href: string;
+  /** Rendered only while `flags.showFractional` is true. */
+  requiresFractional?: boolean;
+}
