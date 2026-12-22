@@ -1,134 +1,170 @@
 import type { Metadata } from "next";
 
 import {
-  Eyebrow,
-  Frame,
-  Heading,
-  Marker,
+  Button,
+  Card,
+  MonoLabel,
+  Placeholder,
+  Rule,
   Section,
-} from "@/components/primitives";
-import { GlowCtaBanner } from "@/components/signature/glow-cta-banner";
-import { BorderedCardGrid } from "@/components/signature/bordered-card-grid";
-import { about, seo } from "@content/site";
+} from "@/components/ds";
+import { absoluteUrl } from "@/lib/seo";
+import { keyFactRows } from "@content/key-facts";
+import { about } from "@content/pages/about";
+import { flags } from "@content/site";
 
 export const metadata: Metadata = {
-  title: seo.about.title,
-  description: seo.about.description,
-  alternates: { canonical: "/about/" },
+  title: { absolute: about.meta.title },
+  description: about.meta.description,
+  alternates: { canonical: absoluteUrl("/about") },
+  openGraph: {
+    title: about.meta.title,
+    description: about.meta.description,
+    url: absoluteUrl("/about"),
+  },
 };
 
 export default function AboutPage() {
   return (
     <>
-      {/* ── 1 · Hero ─────────────────────────────────────────── */}
-      <Section dots className="pt-6">
-        <Frame>
-          <div className="max-w-[820px]">
-            <Eyebrow>{about.hero.eyebrow}</Eyebrow>
-            <h1 className="text-[clamp(40px,6vw,70px)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
-              {about.hero.headline.before}
-              <Marker>{about.hero.headline.marked}</Marker>
-            </h1>
-            <p className="mt-7 max-w-[580px] text-[17px] leading-[1.7] text-muted">
-              {about.hero.sub}
-            </p>
-          </div>
-        </Frame>
+      <Section grid className="pb-12 lg:pb-16">
+        <MonoLabel>{about.label}</MonoLabel>
+        <h1 className="text-display mt-5 max-w-[20ch] text-balance">
+          {about.h1}
+        </h1>
+        <p className="mt-6 max-w-[62ch] text-body-lg text-muted">
+          {about.plainAnswer}
+        </p>
+        <Button href="/book" className="mt-8">
+          {about.cta.button}
+        </Button>
       </Section>
 
-      {/* ── 2 · Our story ────────────────────────────────────── */}
-      <Section divided>
-        <Frame>
-          <div className="grid gap-10 lg:grid-cols-[300px_1fr] lg:gap-16">
-            <Heading className="mb-0" title={about.story.heading} />
-            <div className="max-w-[660px] space-y-6">
-              {about.story.paragraphs.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-[17px] leading-[1.8] text-muted"
-                >
-                  {paragraph}
-                </p>
-              ))}
+      {/* The same wording as Home and as the structured data: one source. */}
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.keyFacts.heading}</h2>
+        <dl className="mt-8 divide-y divide-line border-y border-line">
+          {keyFactRows(flags.showFractional).map((fact) => (
+            <div key={fact.label} className="py-5 lg:flex lg:gap-10">
+              <dt className="text-mono-label text-muted lg:w-[14rem] lg:shrink-0 lg:pt-1">
+                {fact.label}
+              </dt>
+              <dd className="mt-2 max-w-[60ch] text-body text-ink lg:mt-0">
+                {fact.value}
+              </dd>
             </div>
-          </div>
-        </Frame>
+          ))}
+        </dl>
       </Section>
 
-      {/* ── 3 · Founder ──────────────────────────────────────── */}
-      <Section rails>
-        <div className="grid items-start gap-10 sm:grid-cols-[220px_1fr] sm:gap-14">
-          {/* [Replace with the founder headshot at public/founder.jpg] */}
-          <div className="aspect-square w-[220px] max-w-full border border-line bg-surface">
-            <div className="flex h-full items-center justify-center p-4 text-center font-mono text-[11px] leading-[1.5] text-muted">
-              [founder photo
-              <br />
-              public/founder.jpg]
-            </div>
-          </div>
-          <div>
-            <h2 className="text-[clamp(24px,3vw,34px)] font-semibold tracking-[-0.02em] text-ink">
-              {about.founder.name}
-            </h2>
-            <p className="mt-1.5 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-              {about.founder.title}
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.mission.heading}</h2>
+        <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+          {about.mission.items.map((item) => (
+            <Card key={item.label}>
+              <dt className="text-mono-label text-accent">{item.label}</dt>
+              <dd className="mt-3 text-body text-muted">{item.body}</dd>
+            </Card>
+          ))}
+        </dl>
+      </Section>
+
+      <Section grid className="pt-0 lg:pt-0">
+        <h2 className="text-h2 max-w-[24ch]">{about.story.heading}</h2>
+        <div className="mt-6 max-w-[64ch] space-y-5">
+          {about.story.paragraphs.map((paragraph) => (
+            <p key={paragraph} className="text-body text-muted">
+              {paragraph}
             </p>
-            <p className="mt-6 max-w-[640px] text-[16px] leading-[1.8] text-muted">
-              {about.founder.bio}
-            </p>
-            <a
-              href={about.founder.link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group/link mt-7 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent-ink"
-            >
-              {about.founder.link.label}
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover/link:translate-x-[2px] group-hover/link:-translate-y-[2px]"
-              >
-                ↗
-              </span>
-            </a>
-          </div>
-        </div>
-      </Section>
-
-      {/* ── 4 · Principles ───────────────────────────────────── */}
-      <Section divided>
-        <Frame>
-          <Heading title={about.principles.heading} />
-          <BorderedCardGrid
-            cards={about.principles.items.map((item) => ({
-              ...item,
-              link: null,
-            }))}
-            columns={4}
-          />
-        </Frame>
-      </Section>
-
-      {/* ── 5 + 6 · Team and where we work ───────────────────── */}
-      <Section rails>
-        <div className="grid gap-12 sm:grid-cols-2 sm:gap-14">
-          {[about.team, about.where].map((block) => (
-            <div key={block.heading}>
-              <h2 className="text-[20px] font-semibold tracking-[-0.01em] text-ink">
-                {block.heading}
-              </h2>
-              <p className="mt-4 text-[16px] leading-[1.8] text-muted">
-                {block.body}
-              </p>
-            </div>
           ))}
         </div>
       </Section>
 
-      {/* ── 7 · Final CTA ────────────────────────────────────── */}
-      <GlowCtaBanner
-        heading={about.finalCta.heading}
-        location="about_final_cta"
-      />
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.founder.heading}</h2>
+        <div className="mt-8 gap-10 sm:flex">
+          <div className="sm:w-[14rem] sm:shrink-0">
+            {/* No photo yet, so the gap is shown rather than filled with stock
+                imagery (CLAUDE.md rules 1 and 5). */}
+            <Placeholder label={about.founder.photo.label} />
+          </div>
+          <div className="mt-6 max-w-[56ch] sm:mt-0">
+            <p className="text-h3">{about.founder.nameLine}</p>
+            <p className="mt-3 text-body text-muted">{about.founder.body}</p>
+            <p className="text-mono-label mt-4 text-muted">
+              {about.founder.credentialLine}
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.howWeWork.heading}</h2>
+        <ol className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {about.howWeWork.promises.map((promise, index) => (
+            <li key={promise.title} className="flex gap-4">
+              <span
+                aria-hidden="true"
+                className="text-mono-label shrink-0 pt-1 text-accent"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="text-body">
+                <strong className="font-medium text-ink">
+                  {promise.title}
+                </strong>{" "}
+                <span className="text-muted">{promise.body}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-8 max-w-[64ch] text-body text-muted">
+          {about.howWeWork.also}
+        </p>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.beliefs.heading}</h2>
+        <ol className="mt-8 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {about.beliefs.items.map((item, index) => (
+            <li key={item.title} className="flex gap-4">
+              <span
+                aria-hidden="true"
+                className="text-mono-label shrink-0 pt-1 text-accent"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="text-body">
+                <strong className="font-medium text-ink">{item.title}</strong>{" "}
+                <span className="text-muted">{item.body}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{about.whatWeAreNot.heading}</h2>
+        <ul className="mt-8 max-w-[52ch] space-y-3">
+          {about.whatWeAreNot.items.map((item) => (
+            <li key={item} className="flex gap-3 text-body text-muted">
+              <span aria-hidden="true" className="text-muted">
+                —
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="dark">
+        <h2 className="text-h2 max-w-[20ch]">{about.cta.heading}</h2>
+        <p className="mt-4 max-w-[56ch] text-body-lg text-on-dark-soft">
+          {about.cta.body}
+        </p>
+        <Rule className="my-10 border-line" />
+        <Button href="/book">{about.cta.button}</Button>
+      </Section>
     </>
   );
 }

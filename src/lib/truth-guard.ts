@@ -104,8 +104,8 @@ export function isLocalSource(file: string): boolean {
   const path = file.split(sep).join("/");
   return (
     path.startsWith("src/app/local/") ||
-    path === "src/app/local/page.tsx" ||
-    path === "content/local.ts"
+    path === "content/local.ts" ||
+    path === "content/pages/local.ts"
   );
 }
 
