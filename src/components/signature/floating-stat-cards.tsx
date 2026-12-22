@@ -43,13 +43,16 @@ function Face({ card, tilt }: { card: StatCard; tilt: number }) {
  */
 export function FloatingStatCards({ cards }: { cards: readonly StatCard[] }) {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-0 hidden xl:block">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 hidden xl:block"
+    >
       {cards.slice(0, 4).map((card, i) => (
         <div
           key={card.stat}
           className={cn(
             "animate-float absolute w-[186px] border border-line bg-surface px-4 py-3.5 shadow-[0_10px_30px_-18px_rgba(11,11,12,0.35)]",
-            PLACEMENT[i]
+            PLACEMENT[i],
           )}
           style={
             {
@@ -76,7 +79,11 @@ export function StatCardGrid({ cards }: { cards: readonly StatCard[] }) {
           Icons.Circle;
         return (
           <li key={card.stat} className="bg-surface px-4 py-5">
-            <Icon className="mb-3 size-4 text-ink" strokeWidth={1.75} aria-hidden />
+            <Icon
+              className="mb-3 size-4 text-ink"
+              strokeWidth={1.75}
+              aria-hidden
+            />
             <p className="text-[15px] font-semibold tracking-[-0.01em] text-ink">
               {card.stat}
             </p>

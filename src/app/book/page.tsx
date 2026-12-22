@@ -53,7 +53,10 @@ export default function BookPage() {
                     key={item}
                     className="flex items-start gap-3 text-[15px] leading-[1.7] text-muted"
                   >
-                    <span aria-hidden className="mt-[10px] size-1.5 shrink-0 bg-accent" />
+                    <span
+                      aria-hidden
+                      className="mt-[10px] size-1.5 shrink-0 bg-accent"
+                    />
                     {item}
                   </li>
                 ))}

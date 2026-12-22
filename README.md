@@ -55,3 +55,6 @@ through `@theme` — e.g. `bg-surface`, `text-brand`, `border-rule`,
 - `npm run build` — production build
 - `npm run start` — serve the production build
 - `npm run lint` — run ESLint
+- `npm run typecheck` — `tsc --noEmit`
+- `npm run format` / `npm run format:check` — Prettier (markdown excluded)
+- `npm run test:e2e` — Playwright; run `npm run build` first

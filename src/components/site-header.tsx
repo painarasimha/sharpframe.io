@@ -49,7 +49,7 @@ function IndustriesDropdown() {
         <ChevronDown
           className={cn(
             "size-3.5 transition-transform duration-200",
-            open && "rotate-180"
+            open && "rotate-180",
           )}
           aria-hidden
         />
@@ -110,7 +110,7 @@ export function SiteHeader() {
         <header
           className={cn(
             "mx-auto flex h-14 w-[calc(100%-2rem)] max-w-[1100px] items-center justify-between gap-4 border border-line px-4 transition-colors sm:px-5",
-            scrolled ? "bg-surface/85 backdrop-blur-md" : "bg-surface"
+            scrolled ? "bg-surface/85 backdrop-blur-md" : "bg-surface",
           )}
         >
           <Logo />
@@ -131,7 +131,7 @@ export function SiteHeader() {
                       {item.label}
                     </Link>
                   </li>
-                )
+                ),
               )}
             </ul>
           </nav>

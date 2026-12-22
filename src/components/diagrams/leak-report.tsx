@@ -23,10 +23,7 @@ export function LeakReportMock() {
           <li key={row.label}>
             <div className="mb-2 flex items-baseline justify-between gap-4">
               <span className="text-[14px] text-ink">{row.label}</span>
-              <span
-                aria-hidden
-                className="font-mono text-[12px] text-muted"
-              >
+              <span aria-hidden className="font-mono text-[12px] text-muted">
                 ₹ / $
               </span>
             </div>

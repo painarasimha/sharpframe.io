@@ -1,0 +1,13 @@
+.next/
+out/
+node_modules/
+coverage/
+playwright-report/
+test-results/
+package-lock.json
+*.tsbuildinfo
+public/
+
+# Markdown is left alone: docs/ is the source of truth and must stay
+# byte-exact (CLAUDE.md rule 1).
+*.md

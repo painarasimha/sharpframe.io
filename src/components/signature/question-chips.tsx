@@ -38,11 +38,15 @@ export function QuestionChips({ questions }: { questions: readonly string[] }) {
       </ul>
 
       {rows.map((row, rowIndex) => (
-        <div key={rowIndex} aria-hidden className="fade-x relative overflow-hidden">
+        <div
+          key={rowIndex}
+          aria-hidden
+          className="fade-x relative overflow-hidden"
+        >
           <div
             className={cn(
               "flex w-max gap-3",
-              rowIndex % 2 === 0 ? "animate-marquee" : "animate-marquee-rev"
+              rowIndex % 2 === 0 ? "animate-marquee" : "animate-marquee-rev",
             )}
             style={{
               animationPlayState: paused ? "paused" : "running",

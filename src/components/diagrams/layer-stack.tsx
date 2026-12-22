@@ -29,7 +29,9 @@ export function LayerStack({
             <div
               className={cn(
                 "flex items-center justify-between gap-4 border px-5 py-5",
-                isTop ? "border-2 border-accent bg-surface" : "border-line bg-surface"
+                isTop
+                  ? "border-2 border-accent bg-surface"
+                  : "border-line bg-surface",
               )}
               // Each layer sits a little narrower than the one beneath it.
               style={{ marginInline: `${i * 16}px` }}

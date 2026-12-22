@@ -31,7 +31,7 @@ export function BorderedCardGrid({
         columns === 4 && "sm:grid-cols-2 lg:grid-cols-4",
         columns === 3 && "sm:grid-cols-2 lg:grid-cols-3",
         columns === 2 && "sm:grid-cols-2",
-        className
+        className,
       )}
     >
       {cards.map((card) => {

@@ -16,18 +16,18 @@
 :root {
   color-scheme: light;
 
-  --bg: #f6f5f1;          /* warm off-white page */
-  --surface: #ffffff;     /* cards, header bar */
-  --ink: #0b0b0c;         /* headlines, body, dark sections, footer */
-  --muted: #6b6a66;       /* secondary text, labels */
-  --line: #e4e2dc;        /* 1px borders, grid lines, dividers */
-  --accent: #c6f432;      /* Sharp Lime */
-  --accent-ink: #3d5a00;  /* accent text on light backgrounds */
-  --dark-2: #17171a;      /* dark section gradient end */
+  --bg: #f6f5f1; /* warm off-white page */
+  --surface: #ffffff; /* cards, header bar */
+  --ink: #0b0b0c; /* headlines, body, dark sections, footer */
+  --muted: #6b6a66; /* secondary text, labels */
+  --line: #e4e2dc; /* 1px borders, grid lines, dividers */
+  --accent: #c6f432; /* Sharp Lime */
+  --accent-ink: #3d5a00; /* accent text on light backgrounds */
+  --dark-2: #17171a; /* dark section gradient end */
 
   /* Derived */
-  --on-accent: #0b0b0c;  /* lime is constant, so text on it is too */
-  --marker-fg: #0b0b0c;  /* ink text on the lime highlighter stroke */
+  --on-accent: #0b0b0c; /* lime is constant, so text on it is too */
+  --marker-fg: #0b0b0c; /* ink text on the lime highlighter stroke */
   --dot: rgba(11, 11, 12, 0.06);
   --hatch: rgba(11, 11, 12, 0.045);
 }
@@ -80,24 +80,45 @@
   --animate-accordion-up: accordion-up 0.28s ease;
 
   @keyframes sf-float {
-    0%, 100% { transform: translateY(0) var(--tilt, rotate(0deg)); }
-    50%      { transform: translateY(-5px) var(--tilt, rotate(0deg)); }
+    0%,
+    100% {
+      transform: translateY(0) var(--tilt, rotate(0deg));
+    }
+    50% {
+      transform: translateY(-5px) var(--tilt, rotate(0deg));
+    }
   }
   @keyframes sf-marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
   @keyframes sf-marquee-rev {
-    from { transform: translateX(-50%); }
-    to   { transform: translateX(0); }
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
   }
   @keyframes accordion-down {
-    from { height: 0; }
-    to   { height: var(--radix-accordion-content-height); }
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
   }
   @keyframes accordion-up {
-    from { height: var(--radix-accordion-content-height); }
-    to   { height: 0; }
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
   }
 }
 
@@ -196,8 +217,20 @@ body {
 @layer utilities {
   /* Soft fade at both ends of a marquee row. */
   .fade-x {
-    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 6%,
+      #000 94%,
+      transparent
+    );
   }
 
   .balance {

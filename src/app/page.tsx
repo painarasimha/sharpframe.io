@@ -194,7 +194,10 @@ export default function HomePage() {
                     {row.them}
                   </p>
                   <p className="flex gap-3 border-l border-line px-5 py-5 text-[14.5px] leading-[1.6] text-ink sm:px-7">
-                    <span aria-hidden className="mt-[9px] size-1.5 shrink-0 bg-accent" />
+                    <span
+                      aria-hidden
+                      className="mt-[9px] size-1.5 shrink-0 bg-accent"
+                    />
                     {row.us}
                   </p>
                 </li>
@@ -225,7 +228,12 @@ export default function HomePage() {
           />
           <ol className="grid list-none gap-px border border-line bg-line md:grid-cols-4">
             {home.howItWorks.steps.map((step, i) => (
-              <Reveal as="li" key={step.num} delay={i * 80} className="bg-surface p-6 sm:p-7">
+              <Reveal
+                as="li"
+                key={step.num}
+                delay={i * 80}
+                className="bg-surface p-6 sm:p-7"
+              >
                 <div className="mb-6 flex items-center gap-3">
                   <span className="font-mono text-[12px] text-accent-ink">
                     {step.num}
@@ -263,7 +271,12 @@ export default function HomePage() {
               <p className="mt-5 text-[17px] leading-[1.7] text-muted">
                 {home.guarantee.body}
               </p>
-              <Button asChild variant="secondary" size="lg" className="mt-8 border-ink text-ink">
+              <Button
+                asChild
+                variant="secondary"
+                size="lg"
+                className="mt-8 border-ink text-ink"
+              >
                 <Link href={home.guarantee.link.href}>
                   {home.guarantee.link.label}
                   <ButtonArrow />
