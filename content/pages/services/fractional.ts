@@ -10,6 +10,7 @@ import type { ServicePage } from "../../types";
  */
 export const fractional: ServicePage = {
   slug: "fractional",
+  name: "Fractional Systems & AI Leadership",
   gatedByFractionalFlag: true,
   meta: {
     title: "Fractional Systems & AI Leadership | Sharpframe",

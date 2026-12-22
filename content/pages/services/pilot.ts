@@ -3,6 +3,7 @@ import type { ServicePage } from "../../types";
 /** `/services/pilot` — docs/COPY.md § Pilot. Copied word for word. */
 export const pilot: ServicePage = {
   slug: "pilot",
+  name: "Pilot",
   meta: {
     title: "Pilot: fix one workflow and measure it | Sharpframe",
     description:

@@ -1,23 +1,33 @@
 import type { Metadata } from "next";
 
 import { Button, MonoLabel, Rule, Section } from "@/components/ds";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { breadcrumbSchema, faqSchema } from "@/lib/structured-data";
+import { pageMetadata } from "@/lib/seo";
 import { faq } from "@content/pages/faq";
 
 export const metadata: Metadata = {
   title: { absolute: faq.meta.title },
   description: faq.meta.description,
-  alternates: { canonical: absoluteUrl("/faq") },
-  openGraph: {
+  ...pageMetadata({
     title: faq.meta.title,
     description: faq.meta.description,
-    url: absoluteUrl("/faq"),
-  },
+    path: "/faq",
+    card: "faq",
+  }),
 };
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqSchema([...faq.items])} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "FAQ", path: "/faq" },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{faq.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[18ch] text-balance">

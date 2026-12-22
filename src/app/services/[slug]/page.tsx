@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ServicePageBody } from "@/components/service-page";
-import { absoluteUrl } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import {
   findServicePage,
   publishedServicePages,
@@ -30,18 +30,16 @@ export async function generateMetadata({
   const page = findServicePage(slug);
   if (!page) return {};
 
-  const url = absoluteUrl(`/services/${slug}`);
-
   return {
     // COPY.md titles already end in "| Sharpframe".
     title: { absolute: page.meta.title },
     description: page.meta.description,
-    alternates: { canonical: url },
-    openGraph: {
+    ...pageMetadata({
       title: page.meta.title,
       description: page.meta.description,
-      url,
-    },
+      path: `/services/${page.slug}`,
+      card: `services-${page.slug}`,
+    }),
   };
 }
 

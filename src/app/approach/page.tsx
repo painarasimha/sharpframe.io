@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
 import { Button, Card, MonoLabel, Rule, Section } from "@/components/ds";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import { approach } from "@content/pages/approach";
 
 export const metadata: Metadata = {
@@ -9,17 +11,24 @@ export const metadata: Metadata = {
   // bypassed with `absolute` rather than appending it twice.
   title: { absolute: approach.meta.title },
   description: approach.meta.description,
-  alternates: { canonical: absoluteUrl("/approach") },
-  openGraph: {
+  ...pageMetadata({
     title: approach.meta.title,
     description: approach.meta.description,
-    url: absoluteUrl("/approach"),
-  },
+    path: "/approach",
+    card: "approach",
+  }),
 };
 
 export default function ApproachPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Approach", path: "/approach" },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{approach.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[18ch] text-balance">

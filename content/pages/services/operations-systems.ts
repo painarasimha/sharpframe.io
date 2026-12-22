@@ -3,6 +3,7 @@ import type { ServicePage } from "../../types";
 /** `/services/operations-systems` — docs/COPY.md § Operations System. */
 export const operationsSystems: ServicePage = {
   slug: "operations-systems",
+  name: "Operations System",
   meta: {
     title: "Operations systems built for how you work | Sharpframe",
     description:

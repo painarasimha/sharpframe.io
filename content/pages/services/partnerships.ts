@@ -3,6 +3,7 @@ import type { ServicePage } from "../../types";
 /** `/services/partnerships` — docs/COPY.md § Growth & Systems Partnership. */
 export const partnerships: ServicePage = {
   slug: "partnerships",
+  name: "Growth & Systems Partnership",
   meta: {
     title: "Growth & Systems Partnership | Sharpframe",
     description:

@@ -23,37 +23,11 @@ import { QuestionChips } from "@/components/signature/question-chips";
 import { ResultCaseCards } from "@/components/signature/result-case-cards";
 import { Button, ButtonArrow } from "@/components/ui/button";
 import { Tabs } from "@/components/ui/tabs";
-import { caseStudiesIndex, home, site } from "@content/site";
-
-function OrganizationJsonLd() {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: site.url,
-    logo: `${site.url}/icon.svg`,
-    description: site.promise,
-    founder: { "@type": "Person", name: site.founder, sameAs: site.linkedin },
-    sameAs: [site.linkedin],
-    email: site.email,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Bengaluru",
-      addressCountry: "IN",
-    },
-  };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
-}
+import { caseStudiesIndex, home } from "@content/site";
 
 export default function HomePage() {
   return (
     <>
-      <OrganizationJsonLd />
       <FaqJsonLd faqs={home.faqs} />
 
       {/* ── 1 · Hero ─────────────────────────────────────────── */}

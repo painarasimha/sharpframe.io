@@ -71,3 +71,73 @@ export function withTrailingSlash(path: string): string {
 export function absoluteUrl(path: string): string {
   return `${siteUrl}${withTrailingSlash(path)}`;
 }
+
+/**
+ * The share card for a page, as Open Graph wants it.
+ *
+ * `/og/<name>.png` carries its own extension, so `withTrailingSlash` leaves it
+ * alone and the URL is not a 308 — the thing a crawler would never follow for
+ * an image.
+ */
+export function ogImage(name: string) {
+  return {
+    url: absoluteUrl(`/og/${name}.png`),
+    width: 1200,
+    height: 630,
+    alt: "Sharpframe",
+  };
+}
+
+/**
+ * The canonical, Open Graph and Twitter block for one page.
+ *
+ * This exists because Next's metadata merge has two traps that are invisible
+ * until you read the built HTML:
+ *
+ *   - A page's `openGraph` object **replaces** the layout's rather than
+ *     merging into it, so a page that sets only `title` silently drops
+ *     `og:site_name`, `og:locale` and `og:type`.
+ *   - `twitter` is a separate block. Setting `openGraph.images` leaves
+ *     `twitter:image` pointing at whatever the layout had — the generic card.
+ *
+ * Both were live here before this helper. Routing every page through it means
+ * a new page cannot reintroduce either.
+ */
+export function pageMetadata(input: {
+  title: string;
+  description: string;
+  path: string;
+  /** The `/og/<card>.png` for this page; omit to use the site-wide card. */
+  card?: string;
+}) {
+  const url = absoluteUrl(input.path);
+  const images = [
+    input.card
+      ? ogImage(input.card)
+      : {
+          url: absoluteUrl("/og.png"),
+          width: 1200,
+          height: 630,
+          alt: "Sharpframe",
+        },
+  ];
+
+  return {
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website" as const,
+      siteName: "Sharpframe",
+      locale: "en_IN",
+      title: input.title,
+      description: input.description,
+      url,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title: input.title,
+      description: input.description,
+      images,
+    },
+  };
+}

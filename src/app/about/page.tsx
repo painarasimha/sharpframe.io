@@ -8,7 +8,9 @@ import {
   Rule,
   Section,
 } from "@/components/ds";
-import { absoluteUrl } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
 import { keyFactRows } from "@content/key-facts";
 import { about } from "@content/pages/about";
 import { flags } from "@content/site";
@@ -16,17 +18,24 @@ import { flags } from "@content/site";
 export const metadata: Metadata = {
   title: { absolute: about.meta.title },
   description: about.meta.description,
-  alternates: { canonical: absoluteUrl("/about") },
-  openGraph: {
+  ...pageMetadata({
     title: about.meta.title,
     description: about.meta.description,
-    url: absoluteUrl("/about"),
-  },
+    path: "/about",
+    card: "about",
+  }),
 };
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "About", path: "/about" },
+        ])}
+      />
+
       <Section grid className="pb-12 lg:pb-16">
         <MonoLabel>{about.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[20ch] text-balance">

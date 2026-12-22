@@ -3,6 +3,7 @@ import type { ServicePage } from "../../types";
 /** `/services/automation-ai` — docs/COPY.md § Automation & AI Agents. */
 export const automationAi: ServicePage = {
   slug: "automation-ai",
+  name: "Automation & AI Agents",
   meta: {
     title: "Automation and AI agents for real work | Sharpframe",
     description:

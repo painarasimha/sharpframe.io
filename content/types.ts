@@ -102,6 +102,12 @@ export interface ServiceRelated {
 /** One `/services/*` page, from docs/COPY.md. */
 export interface ServicePage {
   slug: string;
+  /**
+   * The service's name, as docs/COPY.md's services list writes it. `label` is
+   * the display eyebrow and is capitalised for the design, so it is never
+   * used as a name in a breadcrumb, in structured data or in llms.txt.
+   */
+  name: string;
   meta: { title: string; description: string };
   label: string;
   h1: string;
