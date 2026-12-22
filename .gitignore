@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# The Sharpframe Book (the operating manual) is internal reference only.
+# This repository is public, and the Book carries the full price list, revenue
+# targets, the Founding Pilot terms and private founder notes. Keep a copy in
+# docs/ to work from; never commit it.
+docs/The_Sharpframe_Book_v*.pdf
