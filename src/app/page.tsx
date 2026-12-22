@@ -1,331 +1,360 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
-import { CtaButton } from "@/components/cta-button";
-import { LayerStack } from "@/components/diagrams/layer-stack";
-import { FaqJsonLd, FaqList } from "@/components/faq-list";
 import {
-  Eyebrow,
-  Frame,
-  Heading,
-  Marker,
+  Button,
+  Card,
+  MonoLabel,
+  Placeholder,
+  Rule,
   Section,
-} from "@/components/primitives";
-import { Reveal } from "@/components/reveal";
-import { AnnouncementPill } from "@/components/signature/announcement-pill";
-import { BorderedCardGrid } from "@/components/signature/bordered-card-grid";
-import {
-  FloatingStatCards,
-  StatCardGrid,
-} from "@/components/signature/floating-stat-cards";
-import { GlowCtaBanner } from "@/components/signature/glow-cta-banner";
-import { IndustryMarquee } from "@/components/signature/industry-marquee";
-import { QuestionChips } from "@/components/signature/question-chips";
-import { ResultCaseCards } from "@/components/signature/result-case-cards";
-import { Button, ButtonArrow } from "@/components/ui/button";
-import { Tabs } from "@/components/ui/tabs";
-import { caseStudiesIndex, home } from "@content/site";
+} from "@/components/ds";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema } from "@/lib/structured-data";
+import { keyFactRows } from "@content/key-facts";
+import { faq } from "@content/pages/faq";
+import { home } from "@content/pages/home";
+import { contacts, flags, isBuilt } from "@content/site";
+
+/**
+ * Home (`/`), rebuilt from docs/COPY.md.
+ *
+ * This replaces the pre-redesign page, whose words were never in COPY.md and
+ * which the truth guard could not catch, because old copy contains no
+ * `[FILL IN]` marker.
+ *
+ * Links to pages that are not built yet are dropped rather than rendered: the
+ * case study and `/work` belong to group (c). Each is filtered through
+ * `isBuilt`, so they appear by themselves when that group lands.
+ */
+
+export const metadata: Metadata = {
+  title: { absolute: home.meta.title },
+  description: home.meta.description,
+  ...pageMetadata({
+    title: home.meta.title,
+    description: home.meta.description,
+    path: "/",
+  }),
+};
 
 export default function HomePage() {
+  const whatsappReady = !contacts.whatsapp.includes("[FILL IN");
+  const caseStudyLinked = isBuilt(home.proof.caseStudy.href);
+  const workLinked = isBuilt(home.proof.alsoBuilt.link.href);
+
   return (
     <>
-      <FaqJsonLd faqs={home.faqs} />
+      {/* The home page answers the questions people actually ask first. */}
+      <JsonLd data={faqSchema(faq.items.slice(0, 6))} />
 
-      {/* ── 1 · Hero ─────────────────────────────────────────── */}
-      <Section dots className="pt-6">
-        <Frame>
-          <div className="relative">
-            <FloatingStatCards cards={home.hero.stats} />
-
-            <div className="relative mx-auto max-w-[660px] text-center">
-              <AnnouncementPill
-                text={home.hero.pill.text}
-                link={home.hero.pill.link}
-                href={home.hero.pill.href}
-              />
-
-              <h1 className="balance mt-8 text-[clamp(40px,5.6vw,68px)] font-semibold leading-[1.02] tracking-[-0.02em] text-ink">
-                {home.hero.headline.before}
-                <Marker>{home.hero.headline.marked}</Marker>
-              </h1>
-
-              <p className="mx-auto mt-7 max-w-[580px] text-[17px] leading-[1.7] text-muted">
-                {home.hero.sub}
-              </p>
-
-              <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-                <CtaButton location="home_hero" />
-                <Button asChild variant="secondary" size="lg">
-                  <Link href={home.hero.secondary.href}>
-                    {home.hero.secondary.label}
-                  </Link>
-                </Button>
-              </div>
-
-              <p className="mt-5 text-[13px] text-muted">{home.hero.micro}</p>
-            </div>
-          </div>
-
-          <StatCardGrid cards={home.hero.stats} />
-        </Frame>
-      </Section>
-
-      {/* ── 2 · Built-for strip ──────────────────────────────── */}
-      <section className="border-y border-line py-12">
-        <Frame>
-          <p className="mb-8 text-center text-[14px] text-muted">
-            {home.builtFor.line}
-          </p>
-        </Frame>
-        <IndustryMarquee />
-      </section>
-
-      {/* ── 3 · Services ─────────────────────────────────────── */}
-      <Section rails>
-        <Heading
-          eyebrow={home.services.eyebrow}
-          title={home.services.heading}
-        />
-        <BorderedCardGrid cards={home.services.cards} columns={4} />
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[15px] text-muted">{home.services.footLine}</p>
-          <Link
-            href={home.services.footLink.href}
-            className="group/link inline-flex items-center gap-1.5 text-[15px] font-medium text-accent-ink"
-          >
-            {home.services.footLink.label}
-            <span
-              aria-hidden
-              className="transition-transform duration-200 group-hover/link:translate-x-[3px]"
-            >
-              →
-            </span>
-          </Link>
+      <Section grid className="pb-14 lg:pb-20">
+        <MonoLabel>{home.hero.label}</MonoLabel>
+        <h1 className="text-display mt-5 max-w-[20ch] text-balance">
+          {home.hero.h1}
+        </h1>
+        <p className="mt-6 max-w-[62ch] text-body-lg text-muted">
+          {home.hero.subhead}
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Button href={home.hero.primary.href}>
+            {home.hero.primary.label}
+          </Button>
+          <Button href={home.hero.secondary.href} variant="secondary">
+            {home.hero.secondary.label}
+          </Button>
         </div>
+        <p className="mt-4 text-small text-muted">{home.hero.note}</p>
       </Section>
 
-      {/* ── 4 · The problem ──────────────────────────────────── */}
-      <Section dots divided>
-        <Frame>
-          <Heading
-            centered
-            eyebrow={home.problem.eyebrow}
-            title={home.problem.heading}
-            intro={home.problem.sub}
-          />
-        </Frame>
-
-        <QuestionChips questions={home.problem.questions} />
-
-        <Frame>
-          <div className="mt-12 flex flex-col items-center gap-3 text-center">
-            <p className="text-[15px] text-muted">{home.problem.footLine}</p>
-            <Link
-              href={home.problem.footLink.href}
-              className="group/link inline-flex items-center gap-1.5 text-[15px] font-medium text-accent-ink"
-            >
-              {home.problem.footLink.label}
-              <span
-                aria-hidden
-                className="transition-transform duration-200 group-hover/link:translate-x-[3px]"
-              >
-                →
-              </span>
-            </Link>
-          </div>
-        </Frame>
+      <Section className="pt-0 lg:pt-0">
+        <MonoLabel>{home.problems.label}</MonoLabel>
+        <h2 className="text-h2 mt-5 max-w-[22ch]">{home.problems.h2}</h2>
+        <p className="mt-4 max-w-[62ch] text-body-lg text-muted">
+          {home.problems.intro}
+        </p>
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {home.problems.items.map((item) => (
+            <Card as="li" key={item.title}>
+              <p className="text-mono-label text-accent">{item.area}</p>
+              <h3 className="text-h3 mt-3">{item.title}</h3>
+              <p className="mt-3 text-body text-muted">{item.body}</p>
+            </Card>
+          ))}
+        </ul>
       </Section>
 
-      {/* ── 5 · Why systems first ────────────────────────────── */}
-      <Section divided>
-        <Frame>
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            <Heading
-              className="mb-0"
-              eyebrow={home.approach.eyebrow}
-              title={home.approach.heading}
-              intro={home.approach.body}
-            />
-            <LayerStack layers={home.approach.layers} className="lg:mt-4" />
-          </div>
-
-          {/* Comparison table */}
-          <div className="mt-16 overflow-hidden border border-line">
-            <div className="grid grid-cols-2 border-b border-line bg-surface">
-              <p className="px-5 py-4 font-mono text-[12px] uppercase tracking-[0.12em] text-muted sm:px-7">
-                {home.approach.comparison.themLabel}
-              </p>
-              <p className="border-l border-line px-5 py-4 font-mono text-[12px] uppercase tracking-[0.12em] text-ink sm:px-7">
-                {home.approach.comparison.usLabel}
-              </p>
-            </div>
-            <ul className="list-none">
-              {home.approach.comparison.rows.map((row) => (
-                <li
-                  key={row.us}
-                  className="grid grid-cols-2 border-b border-line last:border-b-0"
-                >
-                  <p className="px-5 py-5 text-[14.5px] leading-[1.6] text-muted sm:px-7">
-                    {row.them}
-                  </p>
-                  <p className="flex gap-3 border-l border-line px-5 py-5 text-[14.5px] leading-[1.6] text-ink sm:px-7">
-                    <span
-                      aria-hidden
-                      className="mt-[9px] size-1.5 shrink-0 bg-accent"
-                    />
-                    {row.us}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Frame>
-      </Section>
-
-      {/* ── 6 · Where AI pays off ────────────────────────────── */}
-      <Section rails>
-        <Heading
-          eyebrow={home.useCases.eyebrow}
-          title={home.useCases.heading}
-        />
-        <Tabs tabs={home.useCases.tabs} />
-        <p className="mt-6 text-[13px] leading-[1.6] text-muted">
-          {home.useCases.note}
+      <Section tone="dark">
+        <p className="text-h2 max-w-[20ch] text-balance">
+          {home.philosophy.line}
+        </p>
+        <p className="mt-5 max-w-[56ch] text-body-lg text-on-dark-soft">
+          {home.philosophy.sub}
         </p>
       </Section>
 
-      {/* ── 7 · How it works ─────────────────────────────────── */}
-      <Section divided>
-        <Frame>
-          <Heading
-            eyebrow={home.howItWorks.eyebrow}
-            title={home.howItWorks.heading}
-          />
-          <ol className="grid list-none gap-px border border-line bg-line md:grid-cols-4">
-            {home.howItWorks.steps.map((step, i) => (
-              <Reveal
-                as="li"
-                key={step.num}
-                delay={i * 80}
-                className="bg-surface p-6 sm:p-7"
-              >
-                <div className="mb-6 flex items-center gap-3">
-                  <span className="font-mono text-[12px] text-accent-ink">
-                    {step.num}
+      <Section id="approach">
+        <MonoLabel>{home.scale.label}</MonoLabel>
+        <h2 className="text-h2 mt-5 max-w-[22ch]">{home.scale.h2}</h2>
+        <p className="mt-4 max-w-[62ch] text-body-lg text-muted">
+          {home.scale.intro}
+        </p>
+
+        {/* A list on a phone, a table from 768px: the same five rows. */}
+        <dl className="mt-10 divide-y divide-line border-y border-line md:hidden">
+          {home.scale.rows.map((row) => (
+            <div key={row.step} className="py-6">
+              <dt className="flex items-baseline gap-3">
+                <span className="text-mono-label text-accent">{row.step}</span>
+                <span className="text-h3">{row.name}</span>
+              </dt>
+              <dd className="mt-3 text-body text-muted">{row.line}</dd>
+              <dd className="mt-2 text-small text-ink">You get: {row.get}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <table className="mt-10 hidden w-full border-collapse text-left md:table">
+          <thead>
+            <tr className="border-b border-line">
+              <th scope="col" className="text-mono-label py-3 pr-6">
+                Step
+              </th>
+              <th scope="col" className="text-mono-label py-3 pr-6">
+                What happens
+              </th>
+              <th scope="col" className="text-mono-label py-3">
+                You get
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {home.scale.rows.map((row) => (
+              <tr key={row.step} className="border-b border-line align-top">
+                <th scope="row" className="py-6 pr-6 font-medium">
+                  <span className="text-mono-label mr-2 text-accent">
+                    {row.step}
                   </span>
-                  <span aria-hidden className="h-px flex-1 bg-line" />
-                </div>
-                <h3 className="text-[17px] font-semibold text-ink">
-                  {step.name}
-                </h3>
-                {step.when ? (
-                  <p className="mt-1 font-mono text-[12px] text-muted">
-                    {step.when}
-                  </p>
-                ) : null}
-                <p className="mt-3 text-[14.5px] leading-[1.65] text-muted">
-                  {step.body}
-                </p>
-              </Reveal>
+                  {row.name}
+                </th>
+                <td className="py-6 pr-6 text-body text-muted">{row.line}</td>
+                <td className="py-6 text-body text-muted">{row.get}</td>
+              </tr>
             ))}
-          </ol>
-        </Frame>
+          </tbody>
+        </table>
+
+        <Link
+          href={home.scale.link.href}
+          className="mt-8 inline-block text-body text-accent underline underline-offset-4"
+        >
+          {home.scale.link.label} →
+        </Link>
       </Section>
 
-      {/* ── 8 · The guarantee ────────────────────────────────── */}
-      <Section tone="dark">
-        <Frame>
-          <div className="grid items-center gap-10 lg:grid-cols-[auto_1fr] lg:gap-20">
-            <p className="tabular text-[clamp(88px,14vw,180px)] font-semibold leading-[0.82] tracking-[-0.04em] text-accent">
-              {home.guarantee.number}
-            </p>
-            <div className="max-w-[560px]">
-              <h2 className="text-[clamp(26px,3.4vw,40px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
-                {home.guarantee.heading}
-              </h2>
-              <p className="mt-5 text-[17px] leading-[1.7] text-muted">
-                {home.guarantee.body}
+      <Section className="pt-0 lg:pt-0">
+        <MonoLabel>{home.services.label}</MonoLabel>
+        <h2 className="text-h2 mt-5 max-w-[22ch]">{home.services.h2}</h2>
+        <p className="mt-4 max-w-[62ch] text-body-lg text-muted">
+          {home.services.intro}
+        </p>
+        <ol className="mt-10 divide-y divide-line border-y border-line">
+          {home.services.items.map((item) => (
+            <li key={item.name} className="py-6 lg:flex lg:gap-10">
+              <h3 className="text-h3 lg:w-[20rem] lg:shrink-0">
+                {isBuilt(item.href) ? (
+                  <Link
+                    href={item.href}
+                    className="underline decoration-line underline-offset-4 hover:decoration-accent"
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  item.name
+                )}
+              </h3>
+              <p className="mt-2 max-w-[60ch] text-body text-muted lg:mt-0">
+                {item.body}
               </p>
-              <Button
-                asChild
-                variant="secondary"
-                size="lg"
-                className="mt-8 border-ink text-ink"
-              >
-                <Link href={home.guarantee.link.href}>
-                  {home.guarantee.link.label}
-                  <ButtonArrow />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </Frame>
+            </li>
+          ))}
+        </ol>
+        <Link
+          href={home.services.link.href}
+          className="mt-8 inline-block text-body text-accent underline underline-offset-4"
+        >
+          {home.services.link.label} →
+        </Link>
       </Section>
 
-      {/* ── 9 · Case studies ─────────────────────────────────── */}
-      <Section>
-        <Frame>
-          <Heading
-            eyebrow={home.caseStudies.eyebrow}
-            title={home.caseStudies.heading}
-          />
-          <ResultCaseCards
-            cards={caseStudiesIndex.cards}
-            ctaCard={caseStudiesIndex.ctaCard}
-          />
-        </Frame>
-      </Section>
+      <Section className="pt-0 lg:pt-0">
+        <MonoLabel>{home.proof.label}</MonoLabel>
+        <h2 className="text-h2 mt-5 max-w-[22ch]">{home.proof.h2}</h2>
 
-      {/* ── 10 · Founder note ────────────────────────────────── */}
-      <Section divided>
-        <Frame>
-          <div className="grid items-start gap-10 sm:grid-cols-[200px_1fr] sm:gap-14">
-            {/* [Replace with the founder headshot at public/founder.jpg] */}
-            <div className="aspect-square w-[200px] max-w-full border border-line bg-surface">
-              <div className="flex h-full items-center justify-center p-4 text-center font-mono text-[11px] leading-[1.5] text-muted">
-                [founder photo
-                <br />
-                public/founder.jpg]
-              </div>
-            </div>
-            <div>
-              <Eyebrow>{home.founderNote.eyebrow}</Eyebrow>
-              <blockquote className="balance max-w-[640px] text-[clamp(20px,2.6vw,30px)] font-medium leading-[1.35] tracking-[-0.02em] text-ink">
-                “{home.founderNote.quote}”
-              </blockquote>
-              <p className="mt-6 text-[15px] text-muted">
-                {home.founderNote.signature}
-              </p>
+        <Card className="mt-10">
+          <p className="text-mono-label text-accent">
+            {home.proof.caseStudy.tag}
+          </p>
+          <h3 className="text-h3 mt-3 max-w-[40ch]">
+            {caseStudyLinked ? (
               <Link
-                href={home.founderNote.link.href}
-                className="group/link mt-5 inline-flex items-center gap-1.5 text-[15px] font-medium text-accent-ink"
+                href={home.proof.caseStudy.href}
+                className="underline decoration-line underline-offset-4 hover:decoration-accent"
               >
-                {home.founderNote.link.label}
-                <span
-                  aria-hidden
-                  className="transition-transform duration-200 group-hover/link:translate-x-[3px]"
-                >
-                  →
-                </span>
+                {home.proof.caseStudy.title}
               </Link>
-            </div>
-          </div>
-        </Frame>
-      </Section>
+            ) : (
+              home.proof.caseStudy.title
+            )}
+          </h3>
 
-      {/* ── 11 · FAQ ─────────────────────────────────────────── */}
-      <Section rails>
-        <div className="grid gap-8 lg:grid-cols-[320px_1fr] lg:gap-16">
-          <Heading className="mb-0" eyebrow="FAQ" title="Questions, answered" />
-          <FaqList faqs={home.faqs} idPrefix="home-faq" />
+          <div className="mt-8 grid gap-8 md:grid-cols-2">
+            {(
+              [
+                [
+                  home.proof.caseStudy.beforeHeading,
+                  home.proof.caseStudy.before,
+                ],
+                [home.proof.caseStudy.afterHeading, home.proof.caseStudy.after],
+              ] as const
+            ).map(([heading, items]) => (
+              <div key={heading}>
+                <h4 className="text-mono-label">{heading}</h4>
+                <ul className="mt-4 space-y-2">
+                  {items.map((item) => (
+                    <li key={item} className="flex gap-3 text-body text-muted">
+                      <span aria-hidden="true" className="text-accent">
+                        —
+                      </span>
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8">
+            <Placeholder label={home.proof.caseStudy.screenshots.label} />
+          </div>
+        </Card>
+
+        <div className="mt-10">
+          <MonoLabel>{home.proof.alsoBuilt.label}</MonoLabel>
+          <ul className="mt-4 space-y-2">
+            {home.proof.alsoBuilt.items.map((item) => (
+              <li key={item} className="flex gap-3 text-body text-muted">
+                <span aria-hidden="true" className="text-accent">
+                  —
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          {workLinked ? (
+            <Link
+              href={home.proof.alsoBuilt.link.href}
+              className="mt-6 inline-block text-body text-accent underline underline-offset-4"
+            >
+              {home.proof.alsoBuilt.link.label} →
+            </Link>
+          ) : null}
         </div>
       </Section>
 
-      {/* ── 12 · Final CTA ───────────────────────────────────── */}
-      <GlowCtaBanner
-        heading={home.finalCta.heading}
-        body={home.finalCta.body}
-        location="home_final_cta"
-      />
+      <Section className="pt-0 lg:pt-0">
+        <MonoLabel>{home.lesson.label}</MonoLabel>
+        <h2 className="text-h2 mt-5 max-w-[22ch]">{home.lesson.h2}</h2>
+        <p className="mt-4 max-w-[64ch] text-body-lg text-muted">
+          {home.lesson.body}
+        </p>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{home.promise.h2}</h2>
+        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {home.promise.items.map((item, index) => (
+            <Card as="li" key={item.title}>
+              <p className="text-mono-label text-accent">
+                {String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className="text-h3 mt-3">{item.title}</h3>
+              <p className="mt-3 text-body text-muted">{item.body}</p>
+            </Card>
+          ))}
+        </ol>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <div className="grid gap-8 lg:grid-cols-[14rem_1fr] lg:gap-12">
+          <div>
+            <Placeholder label={home.founder.photo.label} />
+          </div>
+          <div>
+            <p className="text-h3">{home.founder.nameLine}</p>
+            <p className="mt-4 max-w-[62ch] text-body-lg text-muted">
+              {home.founder.body}
+            </p>
+            <p className="text-mono-label mt-5">{home.founder.credential}</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section className="pt-0 lg:pt-0">
+        <h2 className="text-h2">{home.keyFacts.heading}</h2>
+        <dl className="mt-8 divide-y divide-line border-y border-line">
+          {keyFactRows(flags.showFractional).map((row) => (
+            <div key={row.label} className="py-5 lg:flex lg:gap-10">
+              <dt className="text-mono-label lg:w-[12rem] lg:shrink-0 lg:pt-1">
+                {row.label}
+              </dt>
+              <dd className="mt-2 max-w-[62ch] text-body text-ink lg:mt-0">
+                {row.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      {isBuilt(home.local.link.href) ? (
+        <Section className="pt-0 lg:pt-0">
+          <Card>
+            <p className="max-w-[64ch] text-body-lg">
+              {home.local.line}{" "}
+              <Link
+                href={home.local.link.href}
+                className="text-accent underline underline-offset-4"
+              >
+                {home.local.link.label} →
+              </Link>
+            </p>
+          </Card>
+        </Section>
+      ) : null}
+
+      <Section tone="dark">
+        <h2 className="text-h2 max-w-[20ch] text-balance">{home.cta.h2}</h2>
+        <p className="mt-5 max-w-[56ch] text-body-lg text-on-dark-soft">
+          {home.cta.body}
+        </p>
+        <Rule className="my-10 border-line" />
+        <div className="flex flex-wrap items-center gap-4">
+          <Button href="/book">{home.cta.button}</Button>
+          {whatsappReady ? (
+            <a
+              href={contacts.whatsapp}
+              className="text-body text-on-dark underline underline-offset-4"
+            >
+              {home.cta.secondary}
+            </a>
+          ) : (
+            <span className="text-body text-on-dark-soft">
+              {home.cta.secondary}: <Placeholder label="WhatsApp number" />
+            </span>
+          )}
+        </div>
+      </Section>
     </>
   );
 }

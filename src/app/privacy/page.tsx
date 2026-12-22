@@ -1,48 +1,66 @@
 import type { Metadata } from "next";
 
-import { Frame, Section } from "@/components/primitives";
-import { legalUpdated, privacy } from "@content/site";
+import { MonoLabel, Placeholder, Section } from "@/components/ds";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/structured-data";
+import { privacy } from "@content/pages/privacy";
+
+/**
+ * Privacy notice (`/privacy`), rebuilt from docs/COPY.md.
+ *
+ * Four values are still missing: the retention period, the contact email, the
+ * legal name and address, and the date this was last updated. Each shows as an
+ * amber placeholder and the production build fails while any remains, which
+ * is the right outcome: a privacy notice that cannot say who holds the data or
+ * how long they keep it should not be published.
+ */
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description:
-    "What Sharpframe collects through this website, why, and how to have it removed.",
-  alternates: { canonical: "/privacy/" },
+  title: { absolute: privacy.meta.title },
+  description: privacy.meta.description,
+  ...pageMetadata({
+    title: privacy.meta.title,
+    description: privacy.meta.description,
+    path: "/privacy",
+  }),
 };
 
 export default function PrivacyPage() {
   return (
-    <Section>
-      <Frame>
-        <article className="max-w-[720px]">
-          <h1 className="text-[clamp(30px,4vw,44px)] font-semibold leading-[1.08] tracking-[-0.02em] text-ink">
-            {privacy.heading}
-          </h1>
-          <p className="mt-3 font-mono text-[12px] uppercase tracking-[0.12em] text-muted">
-            Last updated: {legalUpdated}
-          </p>
-          <p className="mt-7 text-[17px] leading-[1.8] text-muted">
-            {privacy.intro}
-          </p>
+    <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Privacy notice", path: "/privacy" },
+        ])}
+      />
 
-          <div className="mt-12 space-y-10">
-            {privacy.sections.map((section) => (
-              <section key={section.title}>
-                <h2 className="text-[18px] font-semibold text-ink">
-                  {section.title}
-                </h2>
-                <p className="mt-3 text-[16px] leading-[1.8] text-muted">
-                  {section.body}
-                </p>
-              </section>
-            ))}
-          </div>
+      <Section grid className="pb-12 lg:pb-16">
+        <MonoLabel>{privacy.label}</MonoLabel>
+        <h1 className="text-display mt-5 max-w-[16ch] text-balance">
+          {privacy.h1}
+        </h1>
+      </Section>
 
-          <p className="mt-14 border border-dashed border-line bg-surface p-5 text-[13px] leading-[1.6] text-muted">
-            {privacy.reviewNote}
-          </p>
-        </article>
-      </Frame>
-    </Section>
+      <Section className="pt-0 lg:pt-0">
+        <dl className="max-w-[70ch] divide-y divide-line border-y border-line">
+          {privacy.items.map((item) => (
+            <div key={item.term} className="py-6">
+              <dt className="text-h3">{item.term}</dt>
+              <dd className="mt-3 flex flex-wrap items-center gap-2 text-body text-muted">
+                {item.body ? <span>{item.body}</span> : null}
+                {"fillIn" in item && item.fillIn ? (
+                  <Placeholder label={item.fillIn} />
+                ) : null}
+                {"after" in item && item.after ? (
+                  <span>{item.after}</span>
+                ) : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+    </>
   );
 }
