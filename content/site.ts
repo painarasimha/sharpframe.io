@@ -1244,6 +1244,13 @@ export const flags = {
    * not built, not linked and not in the sitemap.
    */
   showFractional: false,
+  /**
+   * Commercial terms from the Book's internal pricing chapter — "the fee comes
+   * off the build", the three-month minimum. Not prices, so the truth guard
+   * does not catch them, but they are terms. Approved with the copy; set this
+   * to false to take all of them off the site in one move.
+   */
+  showCommercialTerms: true,
 } as const;
 
 /**
@@ -1319,10 +1326,21 @@ export const builtRoutes = new Set<string>([
   "/services",
   "/book",
   "/privacy",
+  "/services/pilot",
+  "/services/audit",
+  "/services/operations-systems",
+  "/services/automation-ai",
+  "/services/partnerships",
   // Pre-redesign pages that still answer on their own routes. They go in
   // T1.9, together with the 301s.
   "/about",
 ]);
+
+// Fractional has copy and a slug but no route until the founder is ready
+// (the Book: three or more delivered audits or builds first).
+if (flags.showFractional) {
+  builtRoutes.add("/services/fractional");
+}
 
 export function isBuilt(href: string): boolean {
   return builtRoutes.has(href);

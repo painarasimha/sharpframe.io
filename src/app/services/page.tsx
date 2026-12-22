@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import { Button, Card, MonoLabel, Rule, Section } from "@/components/ds";
 import { absoluteUrl } from "@/lib/seo";
-import { services } from "@content/pages/services";
+import { services } from "@content/pages/services/overview";
 import { flags, isBuilt } from "@content/site";
 
 export const metadata: Metadata = {

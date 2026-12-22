@@ -56,3 +56,74 @@ export interface ServiceListItem {
   /** Rendered only while `flags.showFractional` is true. */
   requiresFractional?: boolean;
 }
+
+/** A numbered step in "how it works". */
+export interface Step {
+  title: string;
+  body: string;
+}
+
+/** A row-and-column block, such as the Blueprint's day-by-day table. */
+export interface CopyTable {
+  columns: string[];
+  rows: string[][];
+}
+
+/** A list item that only appears when a flag allows it. */
+export interface GatedItem {
+  text: string;
+  /**
+   * A commercial term from the Book's internal pricing chapter. Not a price,
+   * but a term, so it is behind `flags.showCommercialTerms`.
+   */
+  requiresCommercialTerms?: boolean;
+}
+
+/**
+ * A section that only some services have: engineering standards, responsible
+ * AI, service levels. Rendered only when present, so no page carries an empty
+ * heading.
+ */
+export interface ExtraSection {
+  heading: string;
+  body?: string;
+  items?: string[];
+  /** A labelled line under the list, such as the preferred stack. */
+  footnote?: { label: string; value: string };
+}
+
+export interface ServiceRelated {
+  label: string;
+  href: string;
+  /** Why you would read that one instead, as written in docs/COPY.md. */
+  note?: string;
+}
+
+/** One `/services/*` page, from docs/COPY.md. */
+export interface ServicePage {
+  slug: string;
+  meta: { title: string; description: string };
+  label: string;
+  h1: string;
+  plainAnswer: string;
+  problem: { heading: string; body: string };
+  included: { heading: string; items: string[] };
+  howItWorks?: {
+    heading: string;
+    intro?: string;
+    steps?: Step[];
+    table?: CopyTable;
+    body?: string;
+  };
+  timeline: { heading: string; answer: string };
+  walkAway: { heading: string; items: GatedItem[] };
+  extras?: ExtraSection[];
+  faqs: {
+    heading: string;
+    items: (QuestionAnswer & { requiresCommercialTerms?: boolean })[];
+  };
+  related: ServiceRelated[];
+  cta: { heading: string; body: string; button: string };
+  /** True for Fractional, which the Book holds back until 3+ delivered projects. */
+  gatedByFractionalFlag?: boolean;
+}
