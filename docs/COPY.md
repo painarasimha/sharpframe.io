@@ -26,11 +26,12 @@ Replaces the two Stage 1 lines above once the full site is live.
 - **Mobile menu control:** Menu / Close
   *(Not in the Book. Needed by the header component; confirm or replace.)*
 - **Footer, column 1 — Services:** Pilot · Systems Audit & Blueprint · Operations Systems · Automation & AI · Partnerships · Fractional leadership
+  *(Drop "Fractional leadership" if that page is held back — see the note on `/services/fractional`.)*
 - **Footer, column 2 — Company:** Approach · Work · About · FAQ · For local businesses
 - **Footer, column 3 — Talk to us:** Book a discovery call · [FILL IN: email] · WhatsApp [FILL IN: number]
 - **Footer, column 4 — Follow:** LinkedIn [FILL IN: URL] · Instagram [FILL IN: URL] · YouTube [FILL IN: URL or omit] · Substack [FILL IN: URL or omit]
 - **Footer tagline:** Find the bottlenecks. Engineer the solution. Build for what's next.
-- **Footer location:** Based in Udupi, Karnataka. Working with clients across India, the UAE, the United States and the United Kingdom.
+- **Footer location:** Based in Udupi, Karnataka. We take on work across India and the UAE, and remotely in the United States and the United Kingdom.
 - **Footer legal:** © 2026 [FILL IN: legal business name]. · Privacy
 
 ### Key facts — DRAFT – for approval
@@ -43,7 +44,8 @@ One block, the same words wherever it appears (Home and About), and the same fac
 - **Who runs it:** Narasimha Pai, founder.
 - **How we work:** The SCALE method — Study, Calculate, Architect, Launch, Evolve.
 - **What we offer:** Pilots, Systems Audit & Blueprint, Operations Systems, Automation & AI, Growth & Systems Partnership, Fractional Systems & AI Leadership, and Sharpframe Launch for local businesses.
-- **Who we work with:** Growing businesses in India, the UAE, the United States and the United Kingdom.
+  *(Drop "Fractional Systems & AI Leadership" if that page is held back. The Key facts wording must match the structured data, so this is one edit in three places.)*
+- **Who we work with:** Growing businesses. We take on work across India and the UAE, and remotely in the United States and the United Kingdom.
 
 ---
 
@@ -115,6 +117,35 @@ Cards:
    - Link: Talk to us about a partnership →
 
 (Stage 1: all three links go to `/book`.)
+
+### 5b. Divisions, replaced by the services journey — DRAFT – for approval
+
+Section 5 above is Stage 1 copy and no longer matches the Book: the Book sells
+seven services, not three divisions, and it renames "Opportunity Assessment"
+to "Snapshot" and gives it one week rather than five to seven days. Once the
+full site is live, section 5 is replaced by this.
+
+- **Label:** WHAT WE DO
+- **H2:** Seven services, one journey
+- **Intro:** Each service is one step of our method. Most clients start with a free call and then a Pilot or an audit. You never have to buy the whole journey at once.
+
+1. **Pilot.** One painful workflow fixed in 2 to 6 weeks, on your real data, measured before and after. → `/services/pilot`
+2. **Systems Audit & Blueprint.** Your business scored on eight dimensions, every leak valued in your own numbers, and a costed roadmap. → `/services/audit`
+3. **Operations System.** A custom platform that runs your daily operations. → `/services/operations-systems`
+4. **Automation & AI Agents.** Connected tools, WhatsApp and email automation, and AI assistants that ask before they act. → `/services/automation-ai`
+5. **Growth & Systems Partnership.** Monitoring, fixes, monthly improvements and reviews. → `/services/partnerships`
+6. **Fractional Systems & AI Leadership.** A part-time head of systems. → `/services/fractional`
+   *(Drop this item if that page is held back — see the note on `/services/fractional`.)*
+
+- **Link under the list:** See all services → `/services`
+
+### 5c. Link targets, full site — DRAFT – for approval
+
+Replaces the Stage 1 note above, where every link went to `/book`.
+
+- Section 4 (SCALE) gains: **Read how we work →** `/approach`
+- Section 6 (Proof) card links to `/work/rental-operations-platform`; the "Also built" list sits under a **See all our work →** `/work` link
+- **Secondary CTA** changes target from `/#approach` to `/approach`; the wording "Explore our approach" is unchanged
 
 ### 6. Proof
 
@@ -379,14 +410,15 @@ on `/about`.
 - A written before-and-after on the numbers you agreed at the start
 - A clear view of what the full system would add, and what it would take
 - If you go ahead with the build, the Pilot fee comes off it
+  *(Commercial term from the Book's internal pricing chapter. Not a price, but it is a term — confirm it may appear publicly.)*
 
 ### FAQ
 
 - **H2:** Questions owners ask
 - **Q: What if it doesn't work?** You still have the measurements, and you'll know exactly why. We'd rather tell you that early than sell you a bigger project.
-- **Q: How much of my team's time does it take?** A few hours a week from a named contact, plus short sessions with the staff who do the work. We come to you; we don't ask you to write a brief.
+- **Q: How much of my team's time does it take?** A named contact, plus time with the staff who do the work: we sit with them and watch rather than asking you to write a brief.
 - **Q: Do we have to commit to the full system afterwards?** No. The Pilot is complete in itself, and what we build is yours.
-- **Q: Can you use our existing tools?** Usually, yes. We only replace a tool when keeping it costs more than changing it.
+- **Q: Can you use our existing tools?** Usually, yes. Choosing the right fix for each problem — a better process, a tool you already have, automation, custom software or AI — is a stage of our method.
 
 ### Related
 
@@ -456,6 +488,7 @@ on `/about`.
 - A future-state design and a roadmap in priority order
 - Costed options, so the next decision is yours
 - If you go ahead with the build, the audit fee comes off it
+  *(Commercial term from the Book's internal pricing chapter. Not a price, but it is a term — confirm it may appear publicly.)*
 
 ### FAQ
 
@@ -463,7 +496,7 @@ on `/about`.
 - **Q: Who do you need to talk to?** Leadership once, at the start, and then the people who actually do the work. Every role in the main workflows.
 - **Q: Will this disrupt the business?** Interviews are short and we come to you. We shadow real work rather than pulling people out of it.
 - **Q: Do we have to build what you recommend?** No, and not all of it has to be built by us. The Blueprint is yours.
-- **Q: Can you do it remotely?** Yes, for companies outside Udupi, including in the UAE, the United States and the United Kingdom. Some shadowing then happens over video.
+- **Q: Can you do it remotely?** Yes. Audits and builds for companies outside Udupi are run remotely.
 - **Q: What if the report finds less than we hoped?** We tell you. An honest small number is more useful than an impressive invented one.
 
 ### Related
@@ -643,6 +676,11 @@ on `/about`.
 3. **Improvements** get built during the month. Small things come out of partnership hours; anything bigger is quoted first.
 4. **Every quarter,** an architecture review: does the shape of the system still fit where the business is going?
 
+### Timeline
+
+- **H2:** How long does a partnership run?
+- **Answer:** Monthly, with a three-month minimum. Most clients start at handover or 30 days after launch and stay for as long as the system is doing work for them.
+
 ### Service levels
 
 - **H2:** What can I expect when something breaks?
@@ -656,12 +694,13 @@ on `/about`.
 - **H2:** What you get out of it
 - A system that keeps working, with backups that have actually been restored in a test
 - A written record each month of what changed and what it did
-- Someone who knows your business and can answer in an hour, not a week
+- Someone who knows your business, and a support request acknowledged the same working day
 
 ### FAQ
 
 - **H2:** Questions clients ask
 - **Q: Is there a minimum?** Three months, billed monthly in advance.
+  *(Commercial term from the Book's internal pricing chapter. Not a price, but it is a term — confirm it may appear publicly.)*
 - **Q: Is development unlimited?** No, and we'd distrust anyone who said it was. Every partnership states the monthly hours, the deliverables, the response times, the support hours, what's excluded and the rate for extra work.
 - **Q: What if we want to leave?** The system and the data are yours. We hand over everything.
 - **Q: Do we need this if our system is simple?** Not always. If the honest answer is that monitoring and backups are enough, we'll say so.
@@ -707,6 +746,12 @@ on `/about`.
 
 - **H2:** How does it work in practice?
 - **Body:** We agree what the role covers and who it reports to, then it runs like any other senior appointment: a standing weekly session, involvement in the decisions as they come up, and a written report each quarter. Billed monthly in advance, with a three-month minimum, because nothing useful happens in less.
+  *(Commercial term from the Book's internal pricing chapter. Not a price, but it is a term — confirm it may appear publicly.)*
+
+### Timeline
+
+- **H2:** How long does it run?
+- **Answer:** Monthly, with a three-month minimum, because nothing useful happens in less. The role continues for as long as it is useful, and we review it each quarter.
 
 ### What you walk away with
 
@@ -720,7 +765,7 @@ on `/about`.
 - **H2:** Questions companies ask
 - **Q: How much of your time do we get?** It depends on the level: a couple of strategy sessions a month, weekly sessions, or about two days a week as an acting head of systems.
 - **Q: Do you also build?** We can, but we don't have to. Part of the value is oversight of other people's work.
-- **Q: Is this available in India only?** No. This service is for our enterprise and global clients, including in the UAE, the United States and the United Kingdom.
+- **Q: Is this available in India only?** No. This service is for enterprise and global clients, in the UAE and remotely in the United States and the United Kingdom.
 
 ### Related
 
@@ -784,7 +829,7 @@ on `/about`.
 ### Context
 
 - **H2:** Context
-- **Body:** A rental business in coastal Karnataka with a fleet of 200 to 250 cars and bikes. Vehicles going out and coming back all day, every day, handled by staff across locations.
+- **Body:** A rental business in coastal Karnataka with a fleet of 200 to 250 cars and bikes.
 
 ### The problem
 
@@ -798,7 +843,7 @@ on `/about`.
 ### The impact
 
 - **H2:** What it was costing them
-- **Body:** Time spent searching chats instead of serving customers. Disputes with no reliable record behind them. Data the owner could not use to make a decision, because it was scattered across group chats and spreadsheets that didn't agree.
+- **Body:** [FILL IN: what the problem was costing the business, in the owner's words. The Book records the before-and-after above but no cost figures, and we never estimate a "before" number after the fact.]
 
 ### The solution
 
@@ -816,6 +861,7 @@ on `/about`.
 - Fewer data-entry mistakes
 - No lost photos
 - Structured records the owner can actually use
+- Few discount requests
 - Almost every feature used daily
 - **Measured numbers:** [FILL IN: measured before-and-after numbers, or leave this block out]
   *(The Book records this case study's measured numbers as still to be added after a re-measure. Under the truth guard, no number appears here until that is done.)*
@@ -843,7 +889,7 @@ on `/about`.
 - **H1:** Industries we've published work in
 - **Plain answer:** We work with growing businesses in any industry that has the same problem: work running on WhatsApp, calls, spreadsheets and tools that don't connect. This page lists only the industries where we have a published case study, so it stays short and true.
 
-- **Card:** Rental and fleet → `/industries/rental-and-fleet`
+- **Card:** Rental and fleet → `/industries/rental-fleet`
 - **Line under the list:** Working in another industry? The problems are usually the same ones. Book a call and tell us how your work runs.
 
 ### CTA
@@ -852,7 +898,7 @@ on `/about`.
 
 ---
 
-## Rental and fleet (`/industries/rental-and-fleet`) — DRAFT – for approval
+## Rental and fleet (`/industries/rental-fleet`) — DRAFT – for approval
 
 **Meta title:** Systems for rental and fleet businesses | Sharpframe
 **Meta description:** Where rental and fleet businesses lose time and money, what we build to fix it, and the case study behind it.
@@ -868,7 +914,6 @@ on `/about`.
 - Condition photos stored on staff phones, lost when storage runs out
 - Availability and maintenance tracked in a spreadsheet that nobody fully trusts
 - Registration numbers and meter readings written down wrong
-- No reliable record when a customer disputes damage
 
 ### What we build
 
@@ -941,6 +986,7 @@ on `/about`.
 1. A free 20-minute call, or a visit if you're nearby.
 2. We tell you which package fits, or that none of them does.
 3. Half to start, half at launch.
+  *(Commercial term from the Book's internal pricing chapter. Not a price, but it is a term — confirm it may appear publicly.)*
 4. We train you and your staff, and hand over every account.
 
 ### FAQ
@@ -954,8 +1000,8 @@ on `/about`.
 ### CTA
 
 - **H2:** Come and talk to us.
-- **Body:** A free 20-minute call, in Kannada, Tulu, Hindi or English.
-  *(Languages: [FILL IN: confirm which languages you want listed, or remove this line].)*
+- **Body:** A free 20-minute call, or a visit if you're nearby.
+  *(Languages: [FILL IN: which languages to list here, or delete this note].)*
 - **Button:** Book a discovery call
 - **Secondary:** Or message us on WhatsApp
 
@@ -968,7 +1014,7 @@ on `/about`.
 
 - **Label:** ABOUT
 - **H1:** A business systems and AI engineering firm, built from India
-- **Plain answer:** Sharpframe helps growing businesses find what is stopping them from scaling, redesign how the work flows, and build the systems that remove those limits. We are based in Udupi, Karnataka, and we work with clients across India, the UAE, the United States and the United Kingdom.
+- **Plain answer:** Sharpframe helps growing businesses find what is stopping them from scaling, redesign how the work flows, and build the systems that remove those limits. We are based in Udupi, Karnataka. We take on work across India and the UAE, and remotely in the United States and the United Kingdom.
 
 ### Key facts
 
@@ -986,7 +1032,7 @@ on `/about`.
 ### The story
 
 - **H2:** Why we start with the business, not the technology
-- **Body:** As a partner in a web agency, our founder kept seeing the same gap: what clients asked for, and what actually got built. The brief was written before anyone had watched the work. Sharpframe exists to close that gap.
+- **Body:** As a partner in a web agency, our founder kept seeing the same gap: what clients asked for, and what actually got built. Sharpframe exists to close that gap.
 - **Body:** The lesson arrived properly on our rental project. The owner described one way of working; his staff worked differently; the handover ran late until we sat with every user and reshaped the app around each of them. That is why every engagement now starts by watching the real work, and why we sell a Pilot or an audit before we sell a build.
 
 ### The founder
@@ -1064,13 +1110,13 @@ on `/about`.
 - **A:** Any industry where a growing business is running on WhatsApp, calls, spreadsheets and tools that don't connect. We have published work in rental and fleet, and we have built for retail, healthcare and trading businesses.
 
 - **H2:** Do you work outside India?
-- **A:** Yes. We work with clients in the UAE, the United States and the United Kingdom as well as across India, and audits can be run remotely.
+- **A:** Yes. As well as across India, we take on work in the UAE, and remotely in the United States and the United Kingdom. Audits and builds can both be run remotely.
 
 - **H2:** What happens after launch?
 - **A:** Thirty days of aftercare are included, with check-ins on day 2, day 7 and day 14. Thirty days after launch we re-measure the numbers we recorded at the start. Then you can take a partnership for monitoring, fixes and monthly improvements, or not.
 
 - **H2:** Can you work with the tools we already have?
-- **A:** Usually, yes. We only replace a tool when keeping it costs more than changing it.
+- **A:** Usually, yes. Choosing the right fix for each problem — a better process, a tool you already have, automation, custom software or AI — is a stage of our method.
 
 - **H2:** What if you can't help us?
 - **A:** We tell you on the call, and point you somewhere more useful. That is the main reason the call is free.
@@ -1081,7 +1127,7 @@ on `/about`.
 ### CTA
 
 - **H2:** Still have a question?
-- **Body:** Ask it on the call. Twenty minutes, free.
+- **Body:** Ask it on the call. Twenty minutes, free, and if we can't help we'll tell you.
 - **Button:** Book a discovery call
 
 ---
@@ -1119,6 +1165,9 @@ on `/about`.
 
 ## Privacy (`/privacy`)
 
+**Meta title:** Privacy notice | Sharpframe — DRAFT – for approval
+**Meta description:** What Sharpframe collects through this website, why we collect it, where it is kept and how to have it removed. — DRAFT – for approval
+
 **H1:** Privacy notice
 **Body (plain language; founder to have it checked before launch):**
 - **What we collect:** the details you enter in our enquiry form or booking (name, business, city, phone, email and your message), and anonymous visit statistics that don't identify you.
@@ -1132,6 +1181,9 @@ on `/about`.
 ---
 
 ## 404
+
+**Meta title:** Page not found | Sharpframe — DRAFT – for approval
+**Meta description:** This page doesn't exist. It may have moved. Try the home page, or book a call and tell us what you were looking for. — DRAFT – for approval
 
 - **H1:** This page doesn't exist.
 - **Body:** It may have moved. Try the home page, or book a call and tell us what you were looking for.
