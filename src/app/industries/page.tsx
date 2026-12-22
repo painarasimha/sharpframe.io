@@ -11,7 +11,7 @@ import { industries, industriesPage, seo } from "@content/site";
 export const metadata: Metadata = {
   title: seo.industries.title,
   description: seo.industries.description,
-  alternates: { canonical: "/industries" },
+  alternates: { canonical: "/industries/" },
 };
 
 export default function IndustriesPage() {

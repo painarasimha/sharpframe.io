@@ -6,7 +6,7 @@ import { legalUpdated, terms } from "@content/site";
 export const metadata: Metadata = {
   title: "Terms",
   description: "Terms of use for the Sharpframe website.",
-  alternates: { canonical: "/terms" },
+  alternates: { canonical: "/terms/" },
 };
 
 export default function TermsPage() {

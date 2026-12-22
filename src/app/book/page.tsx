@@ -7,7 +7,7 @@ import { book, seo, site } from "@content/site";
 export const metadata: Metadata = {
   title: seo.book.title,
   description: seo.book.description,
-  alternates: { canonical: "/book" },
+  alternates: { canonical: "/book/" },
 };
 
 export default function BookPage() {

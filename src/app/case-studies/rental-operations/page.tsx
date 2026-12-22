@@ -8,7 +8,7 @@ import { rentalCase, seo } from "@content/site";
 export const metadata: Metadata = {
   title: seo.rentalCase.title,
   description: seo.rentalCase.description,
-  alternates: { canonical: "/case-studies/rental-operations" },
+  alternates: { canonical: "/case-studies/rental-operations/" },
 };
 
 export default function RentalCasePage() {

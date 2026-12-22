@@ -14,7 +14,7 @@ import { about, seo } from "@content/site";
 export const metadata: Metadata = {
   title: seo.about.title,
   description: seo.about.description,
-  alternates: { canonical: "/about" },
+  alternates: { canonical: "/about/" },
 };
 
 export default function AboutPage() {

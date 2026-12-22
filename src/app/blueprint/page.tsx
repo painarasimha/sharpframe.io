@@ -19,7 +19,7 @@ import { blueprint, seo } from "@content/site";
 export const metadata: Metadata = {
   title: seo.blueprint.title,
   description: seo.blueprint.description,
-  alternates: { canonical: "/blueprint" },
+  alternates: { canonical: "/blueprint/" },
 };
 
 export default function BlueprintPage() {

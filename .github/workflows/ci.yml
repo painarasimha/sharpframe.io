@@ -9,6 +9,12 @@ jobs:
   verify:
     name: lint, typecheck, build, e2e
     runs-on: ubuntu-latest
+    env:
+      # src/lib/seo.ts fails a production build without this, so canonical URLs,
+      # the sitemap and robots.txt can never ship pointing at the wrong domain.
+      # A stand-in value: the preferred production host is still open (the live
+      # site sends the apex to www, docs/PLAN.md T0.5 defaults the other way).
+      NEXT_PUBLIC_SITE_URL: https://www.sharpframe.io
     steps:
       - uses: actions/checkout@v4
 

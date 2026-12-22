@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { absoluteUrl, siteUrl } from "@/lib/seo";
 import { seo, site } from "@content/site";
 import "./globals.css";
 
@@ -24,33 +25,67 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+/**
+ * The generated share card. It lives at a path with a file extension
+ * (src/app/og.png/route.tsx) on purpose: `trailingSlash: true` would send a
+ * crawler fetching an extensionless /opengraph-image through a 308 first.
+ */
+const shareImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Sharpframe — Find the bottlenecks. Engineer the solution. Build for what's next.",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  /**
+   * The one preferred origin, from NEXT_PUBLIC_SITE_URL. Every relative
+   * `alternates.canonical` and Open Graph URL below is resolved against it.
+   */
+  metadataBase: new URL(siteUrl),
+  /**
+   * `template` appends the brand to a page title. Pages whose title already
+   * ends in "| Sharpframe" — which is how docs/COPY.md writes them — must use
+   * `title: { absolute: "…" }`, or the brand is added twice.
+   */
   title: { default: seo.home.title, template: "%s | Sharpframe" },
   description: seo.home.description,
+  alternates: { canonical: absoluteUrl("/") },
   openGraph: {
     type: "website",
     siteName: site.name,
-    url: site.url,
+    url: absoluteUrl("/"),
+    locale: "en_IN",
     title: seo.home.title,
     description: seo.home.description,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: `${site.name} — ${site.promise}`,
-      },
-    ],
+    images: [shareImage],
   },
-  twitter: { card: "summary_large_image" },
+  twitter: {
+    card: "summary_large_image",
+    title: seo.home.title,
+    description: seo.home.description,
+    images: [shareImage],
+  },
+  /**
+   * Search Console and Bing Webmaster Tools verification. Both are optional:
+   * with the variable unset, no tag is emitted.
+   */
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="en-IN"
+      className={`${inter.variable} ${jetbrainsMono.variable}`}
+    >
       <body>
         <a
           href="#main"

@@ -8,7 +8,7 @@ import { caseStudiesIndex, seo } from "@content/site";
 export const metadata: Metadata = {
   title: seo.caseStudies.title,
   description: seo.caseStudies.description,
-  alternates: { canonical: "/case-studies" },
+  alternates: { canonical: "/case-studies/" },
 };
 
 export default function CaseStudiesPage() {
