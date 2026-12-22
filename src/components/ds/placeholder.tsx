@@ -5,6 +5,8 @@
  * softened.
  *
  * CLAUDE.md rule 1: missing copy is never invented. It shows up here instead.
+ *
+ * truth-guard:ignore-file — it renders the placeholder box.
  */
 export function Placeholder({
   label,

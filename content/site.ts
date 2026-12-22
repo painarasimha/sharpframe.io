@@ -1,3 +1,5 @@
+import type { FooterColumn, NavItem } from "./types";
+
 /**
  * Sharpframe — every word on the site.
  *
@@ -1218,3 +1220,120 @@ export const seo = {
       "A free, practical conversation about where your business is losing time and money.",
   },
 };
+
+/* ------------------------------------------------------------------------ *
+ * Full-site model (docs/PLAN.md T0.3).
+ *
+ * Everything above this line is pre-redesign copy, still used by the pages
+ * that T1.9 replaces with 301s. It is removed with them. Nothing new should
+ * read it.
+ * ------------------------------------------------------------------------ */
+
+export const flags = {
+  /**
+   * Prices appear on no page but `/local`, and there only when this is true
+   * (CLAUDE.md rule 4). The truth guard fails the build on a price anywhere
+   * else, whatever this says.
+   */
+  showPrices: false,
+  /** Which stage of docs/PLAN.md is live. */
+  stage: 1,
+  /**
+   * The Sharpframe Book: offer Fractional Systems & AI Leadership only after
+   * three or more delivered audits or builds. While this is false the page is
+   * not built, not linked and not in the sitemap.
+   */
+  showFractional: false,
+} as const;
+
+/**
+ * Contact details, from docs/COPY.md → Global.
+ *
+ * The `[FILL IN: …]` values are deliberate: they render as visible amber
+ * boxes in development, and the truth guard fails the production build while
+ * any remain, so the site cannot go live with a placeholder phone number.
+ */
+export const contacts = {
+  email: "[FILL IN: email]",
+  whatsapp: "[FILL IN: number]",
+  legalName: "[FILL IN: legal business name]",
+  address: "[FILL IN: legal address]",
+  location: "Based in Udupi, Karnataka.",
+  reach:
+    "We take on work across India and the UAE, and remotely in the United States and the United Kingdom.",
+  whatsappPrefill:
+    "Hi Sharpframe, I'd like to talk about my business. I'm from [business name] in [city].",
+} as const;
+
+/**
+ * Social profiles, for the footer and for `Organization.sameAs`.
+ *
+ * Only a profile that exists today belongs here. The Book starts Substack in
+ * January and YouTube in April, so those are placeholders until they are real:
+ * `sameAs` pointing at a page that does not exist is worse than a short list.
+ */
+export const socials = {
+  linkedin: "[FILL IN: LinkedIn URL]",
+  instagram: "[FILL IN: Instagram URL]",
+  youtube: "[FILL IN: YouTube URL, or remove]",
+  substack: "[FILL IN: Substack URL, or remove]",
+} as const;
+
+/** docs/COPY.md → Global → Nav. */
+export const mainNav: NavItem[] = [
+  { label: "Approach", href: "/approach" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+];
+
+/** The one primary action on every page. */
+export const primaryCta = {
+  label: "Book a discovery call",
+  href: "/book",
+} as const;
+
+export const secondaryCta = {
+  label: "Explore our approach",
+  href: "/approach",
+} as const;
+
+/**
+ * Labels for the mobile menu control.
+ *
+ * Not in docs/COPY.md. Flagged for the founder in docs/COPY-SEO-DRAFT.md;
+ * these are stand-ins until they are confirmed.
+ */
+export const menuLabels = { open: "Menu", close: "Close" } as const;
+
+/** docs/COPY.md → Global → Footer. `/local` is linked here, never from the main nav. */
+export function footerColumns(): FooterColumn[] {
+  const services: NavItem[] = [
+    { label: "Pilot", href: "/services/pilot" },
+    { label: "Systems Audit & Blueprint", href: "/services/audit" },
+    { label: "Operations Systems", href: "/services/operations-systems" },
+    { label: "Automation & AI", href: "/services/automation-ai" },
+    { label: "Partnerships", href: "/services/partnerships" },
+  ];
+
+  if (flags.showFractional) {
+    services.push({
+      label: "Fractional leadership",
+      href: "/services/fractional",
+    });
+  }
+
+  return [
+    { heading: "Services", items: services },
+    {
+      heading: "Company",
+      items: [
+        { label: "Approach", href: "/approach" },
+        { label: "Work", href: "/work" },
+        { label: "About", href: "/about" },
+        { label: "FAQ", href: "/faq" },
+        { label: "For local businesses", href: "/local" },
+      ],
+    },
+  ];
+}
