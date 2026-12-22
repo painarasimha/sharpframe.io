@@ -1,4 +1,4 @@
-import type { ServiceListItem } from "../types";
+import type { ServiceListItem } from "../../types";
 
 /**
  * `/services` — docs/COPY.md § Services overview.
