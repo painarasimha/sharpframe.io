@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 
 import matter from "gray-matter";
@@ -99,9 +99,19 @@ export function findFillIns(file: string, source: string): Violation[] {
 const PRICE =
   /(?:₹|\$|USD\s|INR\s)\s?\d[\d,]*(?:\.\d+)?\s*(?:lakh|crore|k\b|K\b|\/mo)?/g;
 
+/** The only places a price may be written. */
+export function isLocalSource(file: string): boolean {
+  const path = file.split(sep).join("/");
+  return (
+    path.startsWith("src/app/local/") ||
+    path === "src/app/local/page.tsx" ||
+    path === "content/local.ts"
+  );
+}
+
 export function findPrices(file: string, source: string): Violation[] {
-  // The page and the content file for Sharpframe Launch are the exception.
-  if (file.includes(`${sep}local`) || file.includes("local.ts")) return [];
+  // Sharpframe Launch is the one exception (CLAUDE.md rule 4).
+  if (isLocalSource(file)) return [];
 
   const violations: Violation[] = [];
 
@@ -252,4 +262,117 @@ export function formatReport(result: GuardResult): string {
   }
 
   return lines.join("\n");
+}
+
+/* ------------------------------------------------------- rendered output */
+
+/**
+ * The authoritative check (docs/PLAN.md T0.4: "rendered copy").
+ *
+ * Scanning source files is a useful early warning but is wrong in both
+ * directions: it flags markers in a draft case study that is never rendered,
+ * and it misses the amber `<Placeholder>` component, whose source carries no
+ * marker at all. Scanning the prerendered HTML catches what a visitor would
+ * actually see, however it got there.
+ */
+
+const PRERENDER_DIR = join(".next", "server", "app");
+
+export function listRenderedPages(root: string): string[] {
+  const dir = join(root, PRERENDER_DIR);
+  if (!existsSync(dir)) return [];
+
+  const found: string[] = [];
+
+  function walk(current: string) {
+    for (const entry of readdirSync(current)) {
+      const full = join(current, entry);
+      if (statSync(full).isDirectory()) {
+        walk(full);
+        continue;
+      }
+      if (entry.endsWith(".html")) found.push(full);
+    }
+  }
+
+  walk(dir);
+  return found;
+}
+
+/** The route a prerendered file serves, e.g. `.../app/local.html` → `/local`. */
+export function routeOf(relativeHtmlPath: string): string {
+  const path = relativeHtmlPath.split(sep).join("/");
+  const withoutPrefix = path.replace(/^\.next\/server\/app\//, "");
+  const withoutExt = withoutPrefix.replace(/\.html$/, "");
+  return withoutExt === "index" ? "/" : `/${withoutExt}`;
+}
+
+/** Prices are allowed on `/local` and nowhere else. */
+export function isLocalRoute(route: string): boolean {
+  return route === "/local" || route.startsWith("/local/");
+}
+
+/**
+ * The text a visitor would actually read.
+ *
+ * Script and style blocks are removed first. Next inlines its RSC payload and
+ * its chunks into the page, and minified JavaScript is full of things like
+ * `$1` and `$10` from regex replacements, which otherwise read as prices on
+ * every single page.
+ */
+export function visibleText(html: string): string {
+  return html
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, " ")
+    .replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;|&apos;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ");
+}
+
+export function scanRenderedPage(
+  relativeHtmlPath: string,
+  html: string,
+): Violation[] {
+  const route = routeOf(relativeHtmlPath);
+  const text = visibleText(html);
+  const violations: Violation[] = [];
+
+  if (text.includes("[FILL IN")) {
+    violations.push({
+      rule: "no-fill-in-rendered",
+      file: route,
+      message:
+        "This page renders an unfilled placeholder. Every visible word comes " +
+        "from docs/COPY.md (CLAUDE.md rule 1).",
+    });
+  }
+
+  if (!isLocalRoute(route)) {
+    const prices = [...text.matchAll(PRICE)].map((match) => match[0].trim());
+    if (prices.length > 0) {
+      violations.push({
+        rule: "no-prices-rendered",
+        file: route,
+        message: `Renders ${prices.length} price(s) outside /local: ${[...new Set(prices)].slice(0, 5).join(", ")}.`,
+      });
+    }
+  }
+
+  return violations;
+}
+
+export function runRenderedGuard(root: string): GuardResult {
+  const pages = listRenderedPages(root);
+  const violations = pages.flatMap((full) =>
+    scanRenderedPage(relative(root, full), readFileSync(full, "utf8")),
+  );
+
+  return { violations, filteredMetrics: [], filesChecked: pages.length };
 }

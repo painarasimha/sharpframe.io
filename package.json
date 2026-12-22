@@ -13,7 +13,9 @@
     "test:e2e": "playwright test",
     "truth-guard": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/truth-guard.mts",
     "prebuild": "npm run truth-guard",
-    "test:unit": "playwright test --config playwright.unit.config.ts"
+    "test:unit": "playwright test --config playwright.unit.config.ts",
+    "truth-guard:rendered": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/truth-guard.mts --rendered",
+    "postbuild": "npm run truth-guard:rendered"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "^1.2.14",

@@ -6,7 +6,10 @@ import {
   findFillIns,
   findPrices,
   isIgnored,
+  routeOf,
+  scanRenderedPage,
   unverifiedMetrics,
+  visibleText,
 } from "../../src/lib/truth-guard";
 
 /** One test per rule in docs/PLAN.md T0.4, plus the opt-out. */
@@ -176,5 +179,62 @@ test.describe("the opt-out marker", () => {
 
   test("leaves an ordinary file alone", () => {
     expect(isIgnored("src/app/page.tsx", "nothing here")).toBe(false);
+  });
+});
+
+test.describe("rendered pages: the check that stops a release", () => {
+  test("maps a prerendered file to its route", () => {
+    expect(routeOf(".next/server/app/index.html")).toBe("/");
+    expect(routeOf(".next/server/app/local.html")).toBe("/local");
+    expect(routeOf(".next/server/app/services/pilot.html")).toBe(
+      "/services/pilot",
+    );
+  });
+
+  test("reads visible text and ignores inlined scripts and styles", () => {
+    const html =
+      '<html><head><style>a{content:"$10"}</style></head><body>' +
+      '<p>Two weeks.</p><script>x.replace(/a/,"$1")</script></body></html>';
+    const text = visibleText(html);
+    expect(text).toContain("Two weeks.");
+    expect(text).not.toContain("$1");
+    expect(text).not.toContain("$10");
+  });
+
+  test("catches a placeholder a visitor would see", () => {
+    const found = scanRenderedPage(
+      ".next/server/app/work.html",
+      "<body><div>[FILL IN: measured numbers]</div></body>",
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0].rule).toBe("no-fill-in-rendered");
+    expect(found[0].file).toBe("/work");
+  });
+
+  test("catches a price in body text outside /local", () => {
+    const found = scanRenderedPage(
+      ".next/server/app/services/audit.html",
+      "<body><p>From ₹90,000.</p></body>",
+    );
+    expect(found).toHaveLength(1);
+    expect(found[0].rule).toBe("no-prices-rendered");
+  });
+
+  test("allows the same price on /local", () => {
+    expect(
+      scanRenderedPage(
+        ".next/server/app/local.html",
+        "<body><p>From ₹90,000.</p></body>",
+      ),
+    ).toEqual([]);
+  });
+
+  test("does not fire on a price buried in a script, which no one reads", () => {
+    expect(
+      scanRenderedPage(
+        ".next/server/app/index.html",
+        '<body><script>self.__next={a:"$10,000"}</script></body>',
+      ),
+    ).toEqual([]);
   });
 });
