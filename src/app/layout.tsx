@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
 import { SiteHeader } from "@/components/site-header";
@@ -7,18 +7,21 @@ import { SiteFooter } from "@/components/site-footer";
 import { seo, site } from "@content/site";
 import "./globals.css";
 
-const geist = Geist({
-  variable: "--font-geist",
+/**
+ * docs/DESIGN.md: Inter for everything; JetBrains Mono only for small
+ * uppercase labels, stage numbers and sector tags. Both are variable fonts,
+ * so no weight list — the whole range ships in one file.
+ */
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -47,7 +50,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geist.variable} ${geistMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body>
         <a
           href="#main"
