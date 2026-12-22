@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+
+import { footerColumns, footerCopy } from "@content/site";
 import { notFound } from "next/navigation";
 
 import {
@@ -183,25 +185,11 @@ export default function StyleguidePage() {
       <Spec name="Footer">
         <div className="overflow-hidden rounded-[12px] border border-line">
           <Footer
-            tagline="Find the bottlenecks. Engineer the solution. Build for what's next."
-            locationLine="Based in Udupi, Karnataka."
-            contacts={[
-              { label: "Email", value: <Placeholder label="email" /> },
-              {
-                label: "WhatsApp",
-                value: <Placeholder label="WhatsApp number" />,
-              },
-            ]}
-            socialLinks={[
-              { label: "LinkedIn", href: "https://www.linkedin.com" },
-              { label: "Instagram", href: "https://www.instagram.com" },
-            ]}
-            legalLine={
-              <>
-                © 2026 <Placeholder label="legal business name" />
-              </>
-            }
-            links={[{ label: "Privacy", href: "/privacy" }]}
+            tagline={footerCopy.tagline}
+            locationLine={footerCopy.location}
+            columns={footerColumns()}
+            legalLine={footerCopy.legal}
+            privacy={footerCopy.privacy}
           />
         </div>
       </Spec>

@@ -1306,9 +1306,31 @@ export const secondaryCta = {
  */
 export const menuLabels = { open: "Menu", close: "Close" } as const;
 
+/**
+ * The routes that are actually built.
+ *
+ * The site is being built group by group, so a link to a page that does not
+ * exist yet would be a 404. Components link a destination only if it is here,
+ * and render plain text otherwise. Each group adds its own routes.
+ */
+export const builtRoutes = new Set<string>([
+  "/",
+  "/approach",
+  "/services",
+  "/book",
+  "/privacy",
+  // Pre-redesign pages that still answer on their own routes. They go in
+  // T1.9, together with the 301s.
+  "/about",
+]);
+
+export function isBuilt(href: string): boolean {
+  return builtRoutes.has(href);
+}
+
 /** docs/COPY.md → Global → Footer. `/local` is linked here, never from the main nav. */
 export function footerColumns(): FooterColumn[] {
-  const services: NavItem[] = [
+  const serviceItems: NavItem[] = [
     { label: "Pilot", href: "/services/pilot" },
     { label: "Systems Audit & Blueprint", href: "/services/audit" },
     { label: "Operations Systems", href: "/services/operations-systems" },
@@ -1317,14 +1339,21 @@ export function footerColumns(): FooterColumn[] {
   ];
 
   if (flags.showFractional) {
-    services.push({
+    serviceItems.push({
       label: "Fractional leadership",
       href: "/services/fractional",
     });
   }
 
+  const follow: NavItem[] = [
+    { label: `LinkedIn ${socials.linkedin}`, href: socials.linkedin },
+    { label: `Instagram ${socials.instagram}`, href: socials.instagram },
+    { label: `YouTube ${socials.youtube}`, href: socials.youtube },
+    { label: `Substack ${socials.substack}`, href: socials.substack },
+  ];
+
   return [
-    { heading: "Services", items: services },
+    { heading: "Services", items: serviceItems },
     {
       heading: "Company",
       items: [
@@ -1335,5 +1364,23 @@ export function footerColumns(): FooterColumn[] {
         { label: "For local businesses", href: "/local" },
       ],
     },
+    {
+      heading: "Talk to us",
+      items: [
+        { label: "Book a discovery call", href: "/book" },
+        { label: contacts.email, href: `mailto:${contacts.email}` },
+        { label: `WhatsApp ${contacts.whatsapp}`, href: contacts.whatsapp },
+      ],
+    },
+    { heading: "Follow", items: follow },
   ];
 }
+
+/** docs/COPY.md → Global → Footer tagline, location and legal. */
+export const footerCopy = {
+  tagline:
+    "Find the bottlenecks. Engineer the solution. Build for what's next.",
+  location: `${contacts.location} ${contacts.reach}`,
+  legal: `© ${new Date().getFullYear()} ${contacts.legalName}.`,
+  privacy: { label: "Privacy", href: "/privacy" } satisfies NavItem,
+} as const;
