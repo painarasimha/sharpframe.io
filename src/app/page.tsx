@@ -9,13 +9,11 @@ import {
   Rule,
   Section,
 } from "@/components/ds";
-import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
-import { faqSchema } from "@/lib/structured-data";
+import { whatsappHref } from "@/lib/whatsapp";
 import { keyFactRows } from "@content/key-facts";
-import { faq } from "@content/pages/faq";
 import { home } from "@content/pages/home";
-import { contacts, flags, isBuilt } from "@content/site";
+import { flags, isBuilt } from "@content/site";
 
 /**
  * Home (`/`), rebuilt from docs/COPY.md.
@@ -40,15 +38,12 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  const whatsappReady = !contacts.whatsapp.includes("[FILL IN");
+  const whatsapp = whatsappHref();
   const caseStudyLinked = isBuilt(home.proof.caseStudy.href);
   const workLinked = isBuilt(home.proof.alsoBuilt.link.href);
 
   return (
     <>
-      {/* The home page answers the questions people actually ask first. */}
-      <JsonLd data={faqSchema(faq.items.slice(0, 6))} />
-
       <Section grid className="pb-14 lg:pb-20">
         <MonoLabel>{home.hero.label}</MonoLabel>
         <h1 className="text-display mt-5 max-w-[20ch] text-balance">
@@ -58,10 +53,19 @@ export default function HomePage() {
           {home.hero.subhead}
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Button href={home.hero.primary.href}>
+          <Button
+            href={home.hero.primary.href}
+            data-event="cta_book_click"
+            data-event-location="hero"
+          >
             {home.hero.primary.label}
           </Button>
-          <Button href={home.hero.secondary.href} variant="secondary">
+          <Button
+            href={home.hero.secondary.href}
+            variant="secondary"
+            data-event="secondary_cta_click"
+            data-event-location="hero"
+          >
             {home.hero.secondary.label}
           </Button>
         </div>
@@ -340,10 +344,18 @@ export default function HomePage() {
         </p>
         <Rule className="my-10 border-line" />
         <div className="flex flex-wrap items-center gap-4">
-          <Button href="/book">{home.cta.button}</Button>
-          {whatsappReady ? (
+          <Button
+            href="/book"
+            data-event="cta_book_click"
+            data-event-location="final"
+          >
+            {home.cta.button}
+          </Button>
+          {whatsapp ? (
             <a
-              href={contacts.whatsapp}
+              href={whatsapp}
+              data-event="whatsapp_click"
+              data-event-location="final"
               className="text-body text-on-dark underline underline-offset-4"
             >
               {home.cta.secondary}

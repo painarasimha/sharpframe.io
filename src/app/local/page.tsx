@@ -10,9 +10,10 @@ import {
 } from "@/components/ds";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 import { breadcrumbSchema, faqSchema } from "@/lib/structured-data";
 import { local } from "@content/pages/local";
-import { contacts, flags } from "@content/site";
+import { flags } from "@content/site";
 
 /**
  * `/local` — Sharpframe Launch.
@@ -39,7 +40,7 @@ export default function LocalPage() {
     (step) => !step.requiresCommercialTerms || flags.showCommercialTerms,
   );
 
-  const whatsappReady = !contacts.whatsapp.includes("[FILL IN");
+  const whatsapp = whatsappHref();
 
   return (
     <>
@@ -153,10 +154,18 @@ export default function LocalPage() {
         </p>
         <Rule className="my-10 border-line" />
         <div className="flex flex-wrap items-center gap-4">
-          <Button href="/book">{local.cta.button}</Button>
-          {whatsappReady ? (
+          <Button
+            href="/book"
+            data-event="cta_book_click"
+            data-event-location="final"
+          >
+            {local.cta.button}
+          </Button>
+          {whatsapp ? (
             <a
-              href={contacts.whatsapp}
+              href={whatsapp}
+              data-event="whatsapp_click"
+              data-event-location="local"
               className="text-body text-on-dark underline underline-offset-4"
             >
               {local.cta.secondary}

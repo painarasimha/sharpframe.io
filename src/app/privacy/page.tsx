@@ -26,6 +26,20 @@ export const metadata: Metadata = {
   }),
 };
 
+/** Renders text, turning any `[FILL IN: …]` inside it into the amber box. */
+function splitOnPlaceholders(text: string) {
+  if (!text) return null;
+
+  return text.split(/(\[FILL IN: [^\]]*\])/g).map((part, index) => {
+    const match = /^\[FILL IN: ([^\]]*)\]$/.exec(part);
+    return match ? (
+      <Placeholder key={index} label={match[1]} />
+    ) : (
+      <span key={index}>{part}</span>
+    );
+  });
+}
+
 export default function PrivacyPage() {
   return (
     <>
@@ -49,7 +63,13 @@ export default function PrivacyPage() {
             <div key={item.term} className="py-6">
               <dt className="text-h3">{item.term}</dt>
               <dd className="mt-3 flex flex-wrap items-center gap-2 text-body text-muted">
-                {item.body ? <span>{item.body}</span> : null}
+                {/*
+                  Some values come from `contacts` and may still be unfilled,
+                  so the body is split on the marker: an unfilled value shows
+                  as the amber box, never as grey text a reader would take
+                  for real.
+                */}
+                {splitOnPlaceholders(item.body)}
                 {"fillIn" in item && item.fillIn ? (
                   <Placeholder label={item.fillIn} />
                 ) : null}

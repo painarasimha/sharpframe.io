@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { AiReferral } from "@/components/ai-referral";
+import { AnalyticsEvents } from "@/components/analytics-events";
 import { SiteFooter, SiteHeader } from "@/components/chrome";
 import { JsonLd } from "@/components/json-ld";
 import { founderSchema, organizationSchema } from "@/lib/structured-data";
@@ -99,6 +100,7 @@ export default function RootLayout({
         <JsonLd data={organizationSchema()} />
         <JsonLd data={founderSchema()} />
         <AiReferral />
+        <AnalyticsEvents />
         <SiteHeader />
         <main id="main">{children}</main>
         <SiteFooter />
