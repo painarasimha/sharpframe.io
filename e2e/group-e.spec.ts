@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import { home } from "../content/pages/home";
 import { notFound } from "../content/pages/not-found";
-import { privacy } from "../content/pages/privacy";
 
 /** `/`, `/book`, `/privacy` and the 404, rebuilt from docs/COPY.md. */
 
@@ -133,14 +132,51 @@ test.describe("/privacy", () => {
     page,
   }) => {
     await page.goto("/privacy/");
-    const placeholders = await page
-      .locator("main [data-placeholder]")
-      .allTextContents();
+    const placeholders = (
+      await page.locator("main [data-placeholder]").allTextContents()
+    ).join(" ");
 
-    const expected = privacy.items.filter(
-      (item) => "fillIn" in item && item.fillIn,
-    ).length;
-    expect(placeholders).toHaveLength(expected);
+    /**
+     * Two of these belong to this page; the rest are shared contact details
+     * read from `contacts`, so filling the footer fills them here too. They
+     * used to be repeated, which meant filling the footer left the privacy
+     * notice still broken.
+     */
+    for (const expected of [
+      "period",
+      "date",
+      "email",
+      "legal business name",
+      "legal address",
+    ]) {
+      expect(placeholders, `missing: ${expected}`).toContain(expected);
+    }
+  });
+
+  test("never shows an unfilled value as ordinary text", async ({ page }) => {
+    await page.goto("/privacy/");
+
+    /**
+     * Every [FILL IN] inside a sentence must be the amber box, not grey text
+     * a reader would take for a real answer.
+     *
+     * Compared in lower case: the box is uppercased in CSS, so `innerText`
+     * returns "[FILL IN: PERIOD]" where `textContent` returns the original.
+     */
+    const boxes = (
+      await page.locator("main [data-placeholder]").allTextContents()
+    )
+      .join(" ")
+      .toLowerCase();
+    const all = (await page.locator("main").innerText()).match(
+      /\[FILL IN: [^\]]*\]/gi,
+    );
+
+    for (const marker of all ?? []) {
+      expect(boxes, `${marker} is not in a placeholder box`).toContain(
+        marker.toLowerCase(),
+      );
+    }
   });
 });
 
@@ -169,5 +205,53 @@ test.describe("the 404", () => {
       await expect(page.locator(`main a[href="${href}"]`)).toHaveCount(1);
       expect((await request.get(href)).status()).toBe(200);
     }
+  });
+});
+
+test.describe("analytics events (PLAN.md T1.8)", () => {
+  test("the home CTAs declare the events they fire", async ({ page }) => {
+    await page.goto("/");
+
+    await expect(
+      page.locator('[data-event="cta_book_click"][data-event-location="hero"]'),
+    ).toHaveCount(1);
+    await expect(
+      page.locator(
+        '[data-event="secondary_cta_click"][data-event-location="hero"]',
+      ),
+    ).toHaveCount(1);
+    await expect(
+      page.locator(
+        '[data-event="cta_book_click"][data-event-location="final"]',
+      ),
+    ).toHaveCount(1);
+  });
+
+  test("a declared click reaches the analytics client", async ({ browser }) => {
+    const context = await browser.newContext();
+    const page = await context.newPage();
+
+    await page.addInitScript(() => {
+      (window as unknown as { __events: unknown[] }).__events = [];
+      (window as unknown as { va: unknown }).va = (...args: unknown[]) =>
+        (window as unknown as { __events: unknown[] }).__events.push(args);
+    });
+
+    await page.goto("/");
+    await page
+      .locator('[data-event="cta_book_click"][data-event-location="hero"]')
+      .click();
+
+    const events = await page.evaluate(
+      () => (window as unknown as { __events: unknown[] }).__events,
+    );
+    const sent = (events as [string, Record<string, unknown>][]).find(
+      (event) => event[1]?.name === "cta_book_click",
+    );
+
+    expect(sent, "cta_book_click never reached the client").toBeTruthy();
+    expect(sent![1].data).toMatchObject({ location: "hero" });
+
+    await context.close();
   });
 });

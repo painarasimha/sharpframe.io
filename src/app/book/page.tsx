@@ -11,9 +11,9 @@ import {
 } from "@/components/ds";
 import { JsonLd } from "@/components/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { whatsappHref } from "@/lib/whatsapp";
 import { breadcrumbSchema } from "@/lib/structured-data";
 import { book } from "@content/pages/book";
-import { contacts } from "@content/site";
 
 /**
  * Book a discovery call (`/book`), rebuilt from docs/COPY.md.
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function BookPage() {
-  const whatsappReady = !contacts.whatsapp.includes("[FILL IN");
+  const whatsapp = whatsappHref();
 
   return (
     <>
@@ -106,8 +106,14 @@ export default function BookPage() {
       <Section tone="dark">
         <p className="text-body-lg text-on-dark">{book.whatsapp.line}</p>
         <Rule className="my-8 border-line" />
-        {whatsappReady ? (
-          <Button href={contacts.whatsapp}>{book.whatsapp.button}</Button>
+        {whatsapp ? (
+          <Button
+            href={whatsapp}
+            data-event="whatsapp_click"
+            data-event-location="book"
+          >
+            {book.whatsapp.button}
+          </Button>
         ) : (
           <div className="flex flex-wrap items-center gap-4">
             <span className="text-body text-on-dark-soft">

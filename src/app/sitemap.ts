@@ -30,7 +30,7 @@ interface RouteMeta {
 
 const meta: Record<string, RouteMeta> = {
   "/": {
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-22",
     priority: 1.0,
     changeFrequency: "monthly",
   },
@@ -60,12 +60,12 @@ const meta: Record<string, RouteMeta> = {
     changeFrequency: "monthly",
   },
   "/book": {
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-22",
     priority: 0.9,
     changeFrequency: "yearly",
   },
   "/privacy": {
-    lastModified: "2026-12-07",
+    lastModified: "2026-12-22",
     priority: 0.3,
     changeFrequency: "yearly",
   },

@@ -76,6 +76,38 @@ for (const route of routes) {
       }
     });
 
+    test("marks up only FAQ answers the page actually shows", async ({
+      page,
+    }) => {
+      await page.goto(route);
+
+      /**
+       * Google requires FAQ markup to describe content visible on the page.
+       * The home page briefly carried a FAQPage for six questions that were
+       * nowhere on it — markup is a claim about the page, and that one was
+       * false.
+       */
+      const blocks = await page
+        .locator('script[type="application/ld+json"]')
+        .allTextContents();
+      const visible = await page.locator("main").innerText();
+
+      for (const block of blocks) {
+        const parsed = JSON.parse(block) as {
+          "@type"?: string;
+          mainEntity?: { name: string }[];
+        };
+        if (parsed["@type"] !== "FAQPage") continue;
+
+        for (const question of parsed.mainEntity ?? []) {
+          expect(
+            visible,
+            `${route}: "${question.name}" is marked up but not shown`,
+          ).toContain(question.name);
+        }
+      }
+    });
+
     test("its share card exists and is not a redirect", async ({
       page,
       request,

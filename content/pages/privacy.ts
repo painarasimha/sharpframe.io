@@ -1,12 +1,20 @@
 /**
  * Privacy notice (`/privacy`), from docs/COPY.md → "Privacy (`/privacy`)".
  *
- * The copy marks this page "founder to have it checked before launch", and it
- * still holds four placeholders: the retention period, the contact email, the
- * legal name and address, and the last-updated date. Each renders as a visible
- * amber box and the production build fails while any remain — which is the
- * correct outcome for a privacy notice that is not finished.
+ * The copy marks this page "founder to have it checked before launch".
+ *
+ * The contact email and the legal name and address are read from `contacts`,
+ * not repeated here. They were repeated at first, which meant filling in the
+ * footer left this page still broken — a trap found by filling the values in
+ * and rebuilding, not by reading the code.
+ *
+ * Two values are genuinely this page's own: how long enquiries are kept, and
+ * the date it was last updated. Each renders as a visible amber box and the
+ * production build fails while either remains, which is the correct outcome
+ * for a privacy notice that is not finished.
  */
+import { contacts } from "../site";
+
 export const privacy = {
   meta: {
     title: "Privacy notice | Sharpframe",
@@ -38,13 +46,11 @@ export const privacy = {
     },
     {
       term: "Your choices:",
-      body: "ask us to see, correct or delete your details at any time:",
-      fillIn: "email",
+      body: `ask us to see, correct or delete your details at any time: ${contacts.email}`,
     },
     {
       term: "Contact:",
-      body: "",
-      fillIn: "legal business name, address, email",
+      body: [contacts.legalName, contacts.address, contacts.email].join(", "),
     },
     {
       term: "Last updated:",
